@@ -3,8 +3,6 @@ package com.u3coding.shaver
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import android.util.Log
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 
 import java.text.SimpleDateFormat
@@ -12,9 +10,6 @@ import java.util.*
 import com.amap.api.maps2d.AMap
 import com.amap.api.maps2d.CameraUpdateFactory
 import com.amap.api.maps2d.MapView
-import android.graphics.BitmapFactory
-import android.graphics.Point
-import android.provider.SyncStateContract
 import com.amap.api.fence.GeoFence
 import com.amap.api.fence.GeoFenceClient
 import com.amap.api.fence.GeoFenceClient.*
@@ -25,12 +20,10 @@ import com.amap.api.maps2d.model.*
 
 class MainActivity : AppCompatActivity(),AMapLocationListener,GeoFenceListener,View.OnClickListener{
 
-     val GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast"
+    val GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast"
     override fun onClick(p0: View?) {
         addFence()
     }
-
-
     var mlocationClient: AMapLocationClient? = null
     var mLocationOption: AMapLocationClientOption? = null
     var aMap: AMap? = null
@@ -71,19 +64,29 @@ class MainActivity : AppCompatActivity(),AMapLocationListener,GeoFenceListener,V
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        initView(savedInstanceState)
+        configLocationClient()
+        configMap()
+    }
+
+    private fun initView(savedInstanceState: Bundle?) {
         val mapView = findViewById<View>(R.id.map) as MapView
         mapView.onCreate(savedInstanceState)
         aMap = mapView.map
+    }
 
+    private fun configLocationClient() {
         mlocationClient = AMapLocationClient(this);
-        mLocationOption =AMapLocationClientOption();
+        mLocationOption = AMapLocationClientOption();
         mlocationClient!!.setLocationListener(this);
         //设置定位模式为高精度模式，Battery_Saving为低功耗模式，Device_Sensors是仅设备模式
         mLocationOption!!.setLocationMode(AMapLocationClientOption.AMapLocationMode.Hight_Accuracy);
         mLocationOption!!.setInterval(2000)
         mlocationClient!!.setLocationOption(mLocationOption);
         mlocationClient!!.startLocation();
+    }
 
+    private fun configMap() {
         var mCameraUpdate = CameraUpdateFactory.zoomTo(17F)
         aMap!!.animateCamera(mCameraUpdate)
         val myLocationStyle: MyLocationStyle
@@ -92,7 +95,6 @@ class MainActivity : AppCompatActivity(),AMapLocationListener,GeoFenceListener,V
         aMap!!.setMyLocationStyle(myLocationStyle)
         aMap!!.getUiSettings().setMyLocationButtonEnabled(true);
         aMap!!.setMyLocationEnabled(true)
-
     }
 
 
@@ -105,12 +107,10 @@ class MainActivity : AppCompatActivity(),AMapLocationListener,GeoFenceListener,V
     fun addFence(){
         //实例化地理围栏客户端
         var mGeoFenceClient =GeoFenceClient(getApplicationContext());
-
-//设置希望侦测的围栏触发行为，默认只侦测用户进入围栏的行为
-//public static final int GEOFENCE_IN 进入地理围栏
-//public static final int GEOFENCE_OUT 退出地理围栏
-//public static final int GEOFENCE_STAYED 停留在地理围栏内10分钟
-
+        //设置希望侦测的围栏触发行为，默认只侦测用户进入围栏的行为
+        //public static final int GEOFENCE_IN 进入地理围栏
+        //public static final int GEOFENCE_OUT 退出地理围栏
+        //public static final int GEOFENCE_STAYED 停留在地理围栏内10分钟
         mGeoFenceClient.setActivateAction(GEOFENCE_STAYED)
         mGeoFenceClient.setGeoFenceListener(this)
         var point = DPoint()
