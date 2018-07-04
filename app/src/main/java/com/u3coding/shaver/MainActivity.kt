@@ -1,5 +1,8 @@
 package com.u3coding.shaver
 
+import android.app.Activity
+import android.content.SharedPreferences
+import android.os.AsyncTask
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import android.util.Log
@@ -23,6 +26,18 @@ class MainActivity : AppCompatActivity(),AMapLocationListener,GeoFenceListener,V
     val GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast"
     override fun onClick(p0: View?) {
         addFence()
+        var pointName = "test name";
+        savePoint(pointName)
+    }
+
+    private lateinit var mRepository: PointRepository
+
+    fun savePoint(pointName:String){
+        var point = MyPoint();
+        point.pointname = pointName;
+        point.latitude = screenMarker!!.position.latitude
+        point.longtitude = screenMarker!!.position.longitude
+        mRepository.insert(point)
     }
     var mlocationClient: AMapLocationClient? = null
     var mLocationOption: AMapLocationClientOption? = null
@@ -111,13 +126,28 @@ class MainActivity : AppCompatActivity(),AMapLocationListener,GeoFenceListener,V
         //public static final int GEOFENCE_IN 进入地理围栏
         //public static final int GEOFENCE_OUT 退出地理围栏
         //public static final int GEOFENCE_STAYED 停留在地理围栏内10分钟
-        mGeoFenceClient.setActivateAction(GEOFENCE_STAYED)
+        mGeoFenceClient.setActivateAction(GEOFENCE_OUT)
         mGeoFenceClient.setGeoFenceListener(this)
         var point = DPoint()
         point.latitude=screenMarker!!.position.latitude
         point.longitude=screenMarker!!.position.longitude
         mGeoFenceClient.addGeoFence(point,500F,"home");
         mGeoFenceClient.createPendingIntent(GEOFENCE_BROADCAST_ACTION);
+    }
+    class mytask: AsyncTask<Activity, Void, void>() {
+        constructor(){
+
+        }
+        override fun doInBackground(vararg params: ?): {
+
+          var  mRepository = PointRepository(application)
+                    var point = MyPoint();
+        point.pointname = pointName;
+        point.latitude = screenMarker!!.position.latitude
+        point.longtitude = screenMarker!!.position.longitude
+        mRepository.insert(point)
+        }
+
     }
 
 }
