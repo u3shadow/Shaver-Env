@@ -1,50 +1,65 @@
 package com.u3coding.shaver;
 
+import android.app.Application;
+import android.content.Context;
+import android.graphics.Point;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
+import android.view.View;
 
+import com.amap.api.fence.GeoFence;
+import com.amap.api.fence.GeoFenceClient;
+import com.amap.api.fence.GeoFenceListener;
 import com.amap.api.location.AMapLocation;
 import com.amap.api.location.AMapLocationClient;
 import com.amap.api.location.AMapLocationClientOption;
+import com.amap.api.location.AMapLocationListener;
+import com.amap.api.location.DPoint;
 import com.amap.api.maps2d.AMap;
+import com.amap.api.maps2d.CameraUpdate;
+import com.amap.api.maps2d.CameraUpdateFactory;
+import com.amap.api.maps2d.MapView;
 import com.amap.api.maps2d.model.BitmapDescriptorFactory;
+import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.maps2d.model.Marker;
+import com.amap.api.maps2d.model.MarkerOptions;
+import com.amap.api.maps2d.model.MyLocationStyle;
+
+import java.util.List;
+
+import static com.amap.api.fence.GeoFenceClient.GEOFENCE_OUT;
 
 /**
  * @author 肖磊
  */
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity  implements AMapLocationListener,GeoFenceListener,View.OnClickListener{
 
-    private static String GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast"
+    private static String GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast";
 
-     fun onClick(p0: View?) {
-        addFence()
-        var pointName = "test name";
-        savePoint(pointName)
+     @Override
+     public void onClick(View view) {
+        String pointName = "test name";
+        mytask task = new mytask(pointName);
+        task.execute();
     }
 
-    private lateinit var mRepository: PointRepository
-
-    fun savePoint(pointName:String){
-        var point = MyPoint();
-        point.pointname = pointName;
-        point.latitude = screenMarker!!.position.latitude
-        point.longtitude = screenMarker!!.position.longitude
-        mRepository.insert(point)
-    }
    public AMapLocationClient mlocationClient;
    public AMapLocationClientOption mLocationOption;
     public AMap aMap;
 
+    @Override
     public  void onLocationChanged(AMapLocation amapLocation) {
         if (amapLocation != null) {
-            if (amapLocation.errorCode == 0) {
+            if (amapLocation.getErrorCode() == 0) {
                 addMarkerInScreenCenter();
             } else {
                 //显示错误信息ErrCode是错误码，errInfo是错误信息，详见错误码表。
                 Log.e("AmapError", "location Error, ErrCode:"
-                        + amapLocation.errorCode + ", errInfo:"
-                        + amapLocation.errorInfo)
+                        + amapLocation.getErrorCode() + ", errInfo:"
+                        + amapLocation.getErrorCode());
             }
         }
     }
@@ -52,86 +67,92 @@ public class MainActivity extends AppCompatActivity {
      private Marker screenMarker;
      private void addMarkerInScreenCenter() {
         if (screenMarker == null) {
-            screenMarker = aMap.addMarker(MarkerOptions().zIndex(2F)
+            screenMarker = aMap.addMarker(new MarkerOptions().zIndex(2F)
                     .icon(BitmapDescriptorFactory.fromResource(R.drawable.position)));
         }
-        screenMarker!!.setAnchor(0.5f, 1.0f);
-        var latLng = aMap!!.getCameraPosition().target;
-        var screenPosition = aMap!!.getProjection().toScreenLocation(latLng);
-        screenMarker!!.setPositionByPixels(screenPosition.x, screenPosition.y);
+        screenMarker.setAnchor(0.5f, 1.0f);
+        LatLng latLng = aMap.getCameraPosition().target;
+        Point screenPosition = aMap.getProjection().toScreenLocation(latLng);
+        screenMarker.setPositionByPixels(screenPosition.x, screenPosition.y);
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-        initView(savedInstanceState)
-        configLocationClient()
-        configMap()
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initView(savedInstanceState);
+        configLocationClient();
+        configMap();
     }
 
-    private fun initView(savedInstanceState: Bundle?) {
-        val mapView = findViewById<View>(R.id.map) as MapView
-        mapView.onCreate(savedInstanceState)
-        aMap = mapView.map
+    private void initView(Bundle savedInstanceState) {
+        MapView mapView = findViewById(R.id.map);
+        mapView.onCreate(savedInstanceState);
+        aMap = mapView.getMap();
     }
 
-    private fun configLocationClient() {
-        mlocationClient = AMapLocationClient(this);
-        mLocationOption = AMapLocationClientOption();
-        mlocationClient!!.setLocationListener(this);
+    private void configLocationClient() {
+        mlocationClient = new AMapLocationClient(this);
+        mLocationOption = new AMapLocationClientOption();
+        mlocationClient.setLocationListener(this);
         //设置定位模式为高精度模式，Battery_Saving为低功耗模式，Device_Sensors是仅设备模式
-        mLocationOption!!.setLocationMode(AMapLocationClientOption.AMapLocationMode.Hight_Accuracy);
-        mLocationOption!!.setInterval(2000)
-        mlocationClient!!.setLocationOption(mLocationOption);
-        mlocationClient!!.startLocation();
+        mLocationOption.setLocationMode(AMapLocationClientOption.AMapLocationMode.Hight_Accuracy);
+        mLocationOption.setInterval(2000);
+        mlocationClient.setLocationOption(mLocationOption);
+        mlocationClient.startLocation();
     }
 
-    private fun configMap() {
-        var mCameraUpdate = CameraUpdateFactory.zoomTo(17F)
-        aMap!!.animateCamera(mCameraUpdate)
-        val myLocationStyle: MyLocationStyle
-        myLocationStyle = MyLocationStyle()
-        myLocationStyle.myLocationType(MyLocationStyle.LOCATION_TYPE_LOCATE)
-        aMap!!.setMyLocationStyle(myLocationStyle)
-        aMap!!.getUiSettings().setMyLocationButtonEnabled(true);
-        aMap!!.setMyLocationEnabled(true)
+    private void configMap() {
+        CameraUpdate mCameraUpdate = CameraUpdateFactory.zoomTo(17F);
+        aMap.animateCamera(mCameraUpdate);
+        MyLocationStyle myLocationStyle;
+        myLocationStyle = new MyLocationStyle();
+        myLocationStyle.myLocationType(MyLocationStyle.LOCATION_TYPE_LOCATE);
+        aMap.setMyLocationStyle(myLocationStyle);
+        aMap.getUiSettings().setMyLocationButtonEnabled(true);
+        aMap.setMyLocationEnabled(true);
     }
 
 
-    override fun onGeoFenceCreateFinished(p0: MutableList<GeoFence>?, p1: Int, p2: String?) {
-        if (p1 == GeoFence.ADDGEOFENCE_SUCCESS){
-            Log.i("geofencescreate","success")
-        }
-    }
 
-    fun addFence(){
+    private void addFence(){
         //实例化地理围栏客户端
-        var mGeoFenceClient =GeoFenceClient(getApplicationContext());
+        GeoFenceClient mGeoFenceClient = new GeoFenceClient(getApplicationContext());
         //设置希望侦测的围栏触发行为，默认只侦测用户进入围栏的行为
         //public static final int GEOFENCE_IN 进入地理围栏
         //public static final int GEOFENCE_OUT 退出地理围栏
         //public static final int GEOFENCE_STAYED 停留在地理围栏内10分钟
-        mGeoFenceClient.setActivateAction(GEOFENCE_OUT)
-        mGeoFenceClient.setGeoFenceListener(this)
-        var point = DPoint()
-        point.latitude=screenMarker!!.position.latitude
-        point.longitude=screenMarker!!.position.longitude
+        mGeoFenceClient.setActivateAction(GEOFENCE_OUT);
+        mGeoFenceClient.setGeoFenceListener(this);
+        DPoint point = new DPoint();
+        point.setLatitude(screenMarker.getPosition().latitude);
+        point.setLongitude(screenMarker.getPosition().longitude);
         mGeoFenceClient.addGeoFence(point,500F,"home");
         mGeoFenceClient.createPendingIntent(GEOFENCE_BROADCAST_ACTION);
     }
-    class mytask: AsyncTask<Activity, Void, void>() {
-        constructor(){
 
+    @Override
+    public void onGeoFenceCreateFinished(List<GeoFence> list, int i, String s) {
+         if (s.equals(GeoFence.ADDGEOFENCE_SUCCESS)){
+            Log.i("geofencescreate","success");
         }
-        override fun doInBackground(vararg params: ?): {
+    }
 
-          var  mRepository = PointRepository(application)
-                    var point = MyPoint();
-        point.pointname = pointName;
-        point.latitude = screenMarker!!.position.latitude
-        point.longtitude = screenMarker!!.position.longitude
-        mRepository.insert(point)
+    class mytask extends AsyncTask<Void, Void, Void> {
+         private String name;
+         public mytask(String name){
+             this.name= name;
+         }
+
+        @Override
+        protected Void doInBackground(Void... voids) {
+        PointRepository repository = new PointRepository(getApplication());
+        MyPoint point = new MyPoint();
+        point.setPointname(name);
+        point.setLatitude(screenMarker.getPosition().latitude);
+        point.setLongtitude(screenMarker.getPosition().longitude);
+        repository.insert(point);
+        return null;
         }
-
     }
 }

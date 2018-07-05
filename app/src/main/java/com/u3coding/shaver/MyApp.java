@@ -1,6 +1,7 @@
 package com.u3coding.shaver;
 
 import android.app.Application;
+import android.content.Context;
 
 import com.facebook.stetho.Stetho;
 

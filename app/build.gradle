@@ -33,6 +33,7 @@ dependencies {
     androidTestImplementation "android.arch.persistence.room:testing:1.1.1"
     implementation 'com.android.support.constraint:constraint-layout:1.1.2'
     implementation 'com.facebook.stetho:stetho:1.5.0'
+    compile 'com.facebook.stetho:stetho-okhttp3:1.5.0'
     testImplementation 'junit:junit:4.12'
     compile 'com.amap.api:map3d:latest.integration'
     compile 'com.amap.api:map2d:latest.integration'
