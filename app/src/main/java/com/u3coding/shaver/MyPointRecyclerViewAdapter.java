@@ -13,11 +13,6 @@ import com.u3coding.shaver.MyPointFragment.OnListFragmentInteractionListener;
 
 import java.util.List;
 
-/**
- * {@link RecyclerView.Adapter} that can display a {@link MyPoint} and makes a call to the
- * specified {@link OnListFragmentInteractionListener}.
- * TODO: Replace the implementation with code for your data type.
- */
 public class MyPointRecyclerViewAdapter extends RecyclerView.Adapter<MyPointRecyclerViewAdapter.ViewHolder> {
 
     private List<MyPoint> mValues;

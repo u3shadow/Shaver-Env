@@ -22,9 +22,7 @@ import java.util.List;
  */
 public class MyPointFragment extends Fragment {
 
-    // TODO: Customize parameter argument names
     private static final String ARG_COLUMN_COUNT = "column-count";
-    // TODO: Customize parameters
     private int mColumnCount = 1;
     private OnListFragmentInteractionListener mListener;
     private MyPointRecyclerViewAdapter adapter;
@@ -36,7 +34,6 @@ public class MyPointFragment extends Fragment {
     public MyPointFragment() {
     }
 
-    // TODO: Customize parameter initialization
     @SuppressWarnings("unused")
     public static MyPointFragment newInstance(int columnCount) {
         MyPointFragment fragment = new MyPointFragment();
@@ -111,7 +108,6 @@ public class MyPointFragment extends Fragment {
      * >Communicating with Other Fragments</a> for more information.
      */
     public interface OnListFragmentInteractionListener {
-        // TODO: Update argument type and name
         void onListFragmentInteraction(MyPoint item);
     }
 }

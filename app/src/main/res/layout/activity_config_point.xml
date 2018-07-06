@@ -4,44 +4,143 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ConfigPointActivity">
+    tools:context=".ConfigPointActivity"
+    tools:layout_editor_absoluteY="81dp">
 
     <TextView
         android:id="@+id/name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="name"
-        app:layout_constraintEnd_toStartOf="@+id/latitu"
-        app:layout_constraintStart_toStartOf="@+id/latitu"
-        app:layout_constraintTop_toTopOf="parent" />
+        tools:layout_editor_absoluteX="175dp"
+        tools:layout_editor_absoluteY="16dp" />
 
     <TextView
         android:id="@+id/latitu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="10dp"
         android:text="TextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/name" />
+        tools:layout_editor_absoluteX="268dp"
+        tools:layout_editor_absoluteY="57dp" />
 
     <TextView
         android:id="@+id/longtitu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="35dp"
-        android:layout_marginTop="24dp"
         android:text="TextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/latitu" />
+        tools:layout_editor_absoluteX="61dp"
+        tools:layout_editor_absoluteY="54dp" />
 
-    <TextView
-        android:id="@+id/latitu3"
+    <Spinner
+        android:id="@+id/location_sp"
+        android:layout_width="330dp"
+        android:layout_height="60dp"
+        android:entries="@array/actions"
+        tools:layout_editor_absoluteX="27dp"
+        tools:layout_editor_absoluteY="84dp" />
+
+    <Button
+        android:id="@+id/button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="35dp"
-        android:layout_marginTop="25dp"
-        android:text="TextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/longtitu" />
+        android:text="Button"
+        tools:layout_editor_absoluteX="148dp"
+        tools:layout_editor_absoluteY="383dp" />
+
+    <Spinner
+        android:id="@+id/sound_sp"
+        android:layout_width="104dp"
+        android:layout_height="27dp"
+        android:entries="@array/state"
+        tools:layout_editor_absoluteX="72dp"
+        tools:layout_editor_absoluteY="283dp" />
+
+    <Spinner
+        android:id="@+id/blueteeth_sp"
+        android:layout_width="102dp"
+        android:layout_height="30dp"
+        android:entries="@array/state"
+        tools:layout_editor_absoluteX="92dp"
+        tools:layout_editor_absoluteY="234dp" />
+
+    <Spinner
+        android:id="@+id/shake_sp"
+        android:layout_width="103dp"
+        android:layout_height="29dp"
+        android:entries="@array/state"
+        tools:layout_editor_absoluteX="247dp"
+        tools:layout_editor_absoluteY="282dp" />
+
+    <Spinner
+        android:id="@+id/gps_sp"
+        android:layout_width="101dp"
+        android:layout_height="30dp"
+        android:entries="@array/state"
+        tools:layout_editor_absoluteX="251dp"
+        tools:layout_editor_absoluteY="232dp" />
+
+    <Spinner
+        android:id="@+id/data_sp"
+        android:layout_width="123dp"
+        android:layout_height="30dp"
+        android:entries="@array/state"
+        tools:layout_editor_absoluteX="229dp"
+        tools:layout_editor_absoluteY="172dp" />
+
+    <Spinner
+        android:id="@+id/wifi_sp"
+        android:layout_width="124dp"
+        android:layout_height="30dp"
+        android:entries="@array/state"
+        tools:layout_editor_absoluteX="55dp"
+        tools:layout_editor_absoluteY="172dp" />
+
+    <TextView
+        android:id="@+id/gps_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="14dp"
+        android:text="gps"
+        tools:layout_editor_absoluteX="206dp"
+        tools:layout_editor_absoluteY="233dp" />
+
+    <TextView
+        android:id="@+id/shake_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="shake"
+        tools:layout_editor_absoluteX="188dp"
+        tools:layout_editor_absoluteY="283dp" />
+
+    <TextView
+        android:id="@+id/data4g_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="4g"
+        tools:layout_editor_absoluteX="191dp"
+        tools:layout_editor_absoluteY="172dp" />
+
+    <TextView
+        android:id="@+id/sound_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="17dp"
+        android:text="sound"
+        tools:layout_editor_absoluteX="17dp"
+        tools:layout_editor_absoluteY="282dp" />
+
+    <TextView
+        android:id="@+id/blueteeth_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="blueteeth"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="230dp" />
+
+    <TextView
+        android:id="@+id/wifi_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:text="wifi"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="175dp" />
+
 </android.support.constraint.ConstraintLayout>
