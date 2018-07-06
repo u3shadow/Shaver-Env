@@ -18,6 +18,7 @@ public abstract class PointRoomDatabase extends RoomDatabase{
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                             PointRoomDatabase.class, "point_database")
+                            .allowMainThreadQueries()
                             .build();
 
                 }

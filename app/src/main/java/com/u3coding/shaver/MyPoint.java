@@ -6,8 +6,10 @@ import android.arch.persistence.room.PrimaryKey;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.io.Serializable;
+
 @Entity(tableName = "point_table")
-public class MyPoint {
+public class MyPoint implements Serializable {
     @NotNull
     public String getPointname() {
         return pointname;

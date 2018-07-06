@@ -175,7 +175,7 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
 
         @Override
         protected Void doInBackground(Void... voids) {
-        PointRepository repository = new PointRepository(getApplication());
+        PointRepository repository = PointRepository.getInstance();
         MyPoint point = new MyPoint();
         point.setPointname(name);
         point.setLatitude(screenMarker.getPosition().latitude);
