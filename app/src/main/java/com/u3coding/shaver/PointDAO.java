@@ -14,6 +14,8 @@ public interface PointDAO {
     @Query("DELETE FROM point_table")
     void deleteAll();
 
+    @Query("select count(*) FROM point_table where pointname = :name")
+    int find(String name);
     @Query("SELECT * from point_table ORDER BY pointname ASC")
     List<MyPoint> getAllPoints();
 }

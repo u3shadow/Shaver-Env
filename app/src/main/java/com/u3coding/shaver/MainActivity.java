@@ -1,14 +1,19 @@
 package com.u3coding.shaver;
 
-import android.app.Application;
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.graphics.Point;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import com.amap.api.fence.GeoFence;
 import com.amap.api.fence.GeoFenceClient;
@@ -38,17 +43,38 @@ import static com.amap.api.fence.GeoFenceClient.GEOFENCE_OUT;
 public class MainActivity extends AppCompatActivity  implements AMapLocationListener,GeoFenceListener,View.OnClickListener{
 
     private static String GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast";
-
+    EditText editText;
      @Override
      public void onClick(View view) {
         String pointName = "test name";
-        mytask task = new mytask(pointName);
-        task.execute();
+         AlertDialog.Builder builder = new AlertDialog.Builder(this);
+         final View layout = View.inflate(this, R.layout.location_layout,
+                 null);
+         builder.setTitle("请输入位置名称")
+                 .setView(layout)
+                 .setPositiveButton("保存", new DialogInterface.OnClickListener() {
+                     @Override
+                     public void onClick(DialogInterface dialog, int which) {
+                         editText = layout.findViewById(R.id.name_et);
+                         if (editText != null&&editText.getText() != null) {
+                             String name = editText.getText().toString();
+                             mytask task = new mytask(MainActivity.this,name);
+                             task.execute();
+                         }else{
+                             Toast.makeText(MainActivity.this,"名称不能为空",Toast.LENGTH_LONG).show();
+                         }
+                     }
+                 }).setNegativeButton("取消", new DialogInterface.OnClickListener() {
+             @Override
+             public void onClick(DialogInterface dialog, int which) {
+                 dialog.dismiss();
+             }
+         }).show();
     }
 
    public AMapLocationClient mlocationClient;
    public AMapLocationClientOption mLocationOption;
-    public AMap aMap;
+   public AMap aMap;
 
     @Override
     public  void onLocationChanged(AMapLocation amapLocation) {
@@ -89,6 +115,7 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
         MapView mapView = findViewById(R.id.map);
         mapView.onCreate(savedInstanceState);
         aMap = mapView.getMap();
+
     }
 
     private void configLocationClient() {
@@ -115,7 +142,7 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
 
 
 
-    private void addFence(){
+    private void addFence(DPoint point){
         //实例化地理围栏客户端
         GeoFenceClient mGeoFenceClient = new GeoFenceClient(getApplicationContext());
         //设置希望侦测的围栏触发行为，默认只侦测用户进入围栏的行为
@@ -124,7 +151,6 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
         //public static final int GEOFENCE_STAYED 停留在地理围栏内10分钟
         mGeoFenceClient.setActivateAction(GEOFENCE_OUT);
         mGeoFenceClient.setGeoFenceListener(this);
-        DPoint point = new DPoint();
         point.setLatitude(screenMarker.getPosition().latitude);
         point.setLongitude(screenMarker.getPosition().longitude);
         mGeoFenceClient.addGeoFence(point,500F,"home");
@@ -140,8 +166,11 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
 
     class mytask extends AsyncTask<Void, Void, Void> {
          private String name;
-         public mytask(String name){
+         private Activity activity;
+         private boolean duplicate = false;
+         public mytask(Activity activity, String name){
              this.name= name;
+             this.activity = activity;
          }
 
         @Override
@@ -151,8 +180,21 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
         point.setPointname(name);
         point.setLatitude(screenMarker.getPosition().latitude);
         point.setLongtitude(screenMarker.getPosition().longitude);
-        repository.insert(point);
+        if(repository.find(name) > 0){
+            duplicate = true;
+        }
+        if (!duplicate) {
+            repository.insert(point);
+        }
         return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void aVoid) {
+            super.onPostExecute(aVoid);
+            if (duplicate){
+                Toast.makeText(activity,"名称重复，请换一个",Toast.LENGTH_LONG).show();
+            }
         }
     }
 }
