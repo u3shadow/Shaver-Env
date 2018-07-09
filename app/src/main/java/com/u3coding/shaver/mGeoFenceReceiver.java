@@ -15,6 +15,8 @@ public class mGeoFenceReceiver extends BroadcastReceiver{
         if (intent.getAction().equals("com.u3coding.geofence.broadcast")) {
             //do something
             Log.i("geofen","staybroadcast");
+            Intent mIntent = new Intent(context,ChangeConfigService.class);
+            context.startService(mIntent);
         }
     }
 }

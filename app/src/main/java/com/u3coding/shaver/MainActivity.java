@@ -185,6 +185,10 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
         }
         if (!duplicate) {
             repository.insert(point);
+            DPoint point1 = new DPoint();
+            point1.setLatitude(point.getLatitude());
+            point1.setLongitude(point.getLongtitude());
+            addFence(point1);
         }
         return null;
         }
