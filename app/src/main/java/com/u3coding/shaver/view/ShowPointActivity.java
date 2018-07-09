@@ -1,12 +1,16 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.view;
 
 import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 
+import com.u3coding.shaver.R;
+import com.u3coding.shaver.db.MyPoint;
+import com.u3coding.shaver.db.PointRepository;
 
-public class SelectPointActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
+
+public class ShowPointActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,7 +28,7 @@ public class SelectPointActivity extends AppCompatActivity implements MyPointFra
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
-                Intent mIntent = new Intent(this,MainActivity.class);
+                Intent mIntent = new Intent(this,PicklocationActivity.class);
                 startActivity(mIntent);
                 break;
         }

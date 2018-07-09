@@ -22,7 +22,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".MainActivity"></activity>
+        <activity android:name=".view.PicklocationActivity"></activity>
 
         <service android:name="com.amap.api.location.APSService" />
 
@@ -36,14 +36,14 @@
             android:name="com.amap.api.v2.apikey"
             android:value="ed1e90bcdb2e0055e42500b1284bfa1f" />
 
-        <activity android:name=".SelectPointActivity">
+        <activity android:name=".view.ShowPointActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".ConfigPointActivity"></activity>
+        <activity android:name=".view.ConfigPointActivity"></activity>
         <service android:name=".ChangeConfigService"/>
     </application>
 

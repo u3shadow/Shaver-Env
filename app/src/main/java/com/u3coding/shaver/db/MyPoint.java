@@ -1,4 +1,4 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.db;
 
 import android.arch.persistence.room.ColumnInfo;
 import android.arch.persistence.room.Entity;

@@ -1,8 +1,7 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.view;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.Point;
 import android.os.AsyncTask;
@@ -10,7 +9,6 @@ import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -32,6 +30,9 @@ import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.maps2d.model.Marker;
 import com.amap.api.maps2d.model.MarkerOptions;
 import com.amap.api.maps2d.model.MyLocationStyle;
+import com.u3coding.shaver.R;
+import com.u3coding.shaver.db.MyPoint;
+import com.u3coding.shaver.db.PointRepository;
 
 import java.util.List;
 
@@ -40,7 +41,7 @@ import static com.amap.api.fence.GeoFenceClient.GEOFENCE_OUT;
 /**
  * @author 肖磊
  */
-public class MainActivity extends AppCompatActivity  implements AMapLocationListener,GeoFenceListener,View.OnClickListener{
+public class PicklocationActivity extends AppCompatActivity  implements AMapLocationListener,GeoFenceListener,View.OnClickListener{
 
     private static String GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast";
     EditText editText;
@@ -58,10 +59,10 @@ public class MainActivity extends AppCompatActivity  implements AMapLocationList
                          editText = layout.findViewById(R.id.name_et);
                          if (editText != null&&editText.getText() != null) {
                              String name = editText.getText().toString();
-                             mytask task = new mytask(MainActivity.this,name);
+                             mytask task = new mytask(PicklocationActivity.this,name);
                              task.execute();
                          }else{
-                             Toast.makeText(MainActivity.this,"名称不能为空",Toast.LENGTH_LONG).show();
+                             Toast.makeText(PicklocationActivity.this,"名称不能为空",Toast.LENGTH_LONG).show();
                          }
                      }
                  }).setNegativeButton("取消", new DialogInterface.OnClickListener() {

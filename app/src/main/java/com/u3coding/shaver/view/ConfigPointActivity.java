@@ -1,4 +1,4 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.view;
 
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -6,6 +6,11 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Spinner;
 import android.widget.TextView;
+
+import com.u3coding.shaver.R;
+import com.u3coding.shaver.db.CommandRepository;
+import com.u3coding.shaver.db.MyPoint;
+import com.u3coding.shaver.db.PointCommand;
 
 public class ConfigPointActivity extends AppCompatActivity implements View.OnClickListener{
 

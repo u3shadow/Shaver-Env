@@ -1,4 +1,4 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.db;
 
 import android.app.Application;
 

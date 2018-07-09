@@ -1,8 +1,6 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.db;
 
 import android.app.Application;
-import android.content.Context;
-import android.os.AsyncTask;
 
 import java.util.List;
 
@@ -32,7 +30,7 @@ public class PointRepository {
         PointRoomDatabase db = PointRoomDatabase.getDatabase(application);
         mPointDao = db.PointDao();
     }
-    List<MyPoint> getAllPoints() {
+    public List<MyPoint> getAllPoints() {
         return mPointDao.getAllPoints();
     }
     public void insert (MyPoint myPoint) {

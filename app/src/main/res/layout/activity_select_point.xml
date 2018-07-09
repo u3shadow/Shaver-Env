@@ -4,11 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".SelectPointActivity">
+    tools:context=".view.ShowPointActivity">
 
     <fragment
         android:id="@+id/frag"
-        android:name="com.u3coding.shaver.MyPointFragment"
+        android:name="com.u3coding.shaver.view.MyPointFragment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/add_bt" />

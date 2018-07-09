@@ -1,4 +1,4 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.view;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -11,8 +11,11 @@ import android.view.View;
 import android.view.ViewGroup;
 
 
+import com.u3coding.shaver.R;
+import com.u3coding.shaver.db.MyPoint;
+import com.u3coding.shaver.db.PointRepository;
+
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A fragment representing a list of Items.
