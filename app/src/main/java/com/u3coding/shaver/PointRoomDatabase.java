@@ -1,17 +1,24 @@
 package com.u3coding.shaver;
 
+import android.arch.persistence.db.SupportSQLiteDatabase;
 import android.arch.persistence.room.Database;
 import android.arch.persistence.room.Room;
 import android.arch.persistence.room.RoomDatabase;
+import android.arch.persistence.room.migration.Migration;
 import android.content.Context;
 
-@Database(entities = {MyPoint.class}, version = 1,exportSchema = true)
+@Database(entities = {MyPoint.class,PointCommand.class}, version = 1,exportSchema = false)
 public abstract class PointRoomDatabase extends RoomDatabase{
     public abstract PointDAO PointDao();
-
+    public abstract PointCMDAO cmDao();
     private static PointRoomDatabase INSTANCE;
 
-
+    static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            // Since we didn't alter the table, there's nothing else to do here.
+        }
+    };
     static PointRoomDatabase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (PointRoomDatabase.class) {
