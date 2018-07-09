@@ -36,8 +36,11 @@ public class CommandRepository {
     public void insert (PointCommand command) {
         mPointCMDao.insert(command);
     }
-    public int find(String name){
-      return  mPointCMDao.find(name);
+    public PointCommand find(String name,int action){
+      return  mPointCMDao.find(name,action);
+    }
+    public void update(PointCommand command){
+        mPointCMDao.update(command);
     }
 
 }

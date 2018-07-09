@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.u3coding.shaver.view.PicklocationActivity">
+    tools:context="com.u3coding.shaver.view.AddPointActivity">
     <Button
         android:onClick="onClick"
         android:text="fsaf"

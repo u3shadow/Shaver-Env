@@ -3,6 +3,7 @@ package com.u3coding.shaver.db;
 import android.arch.persistence.room.Dao;
 import android.arch.persistence.room.Insert;
 import android.arch.persistence.room.Query;
+import android.arch.persistence.room.Update;
 
 import java.util.List;
 
@@ -13,8 +14,10 @@ public interface PointCMDAO {
 
     @Query("DELETE FROM point_command")
     void deleteAll();
-    @Query("select count(*) FROM point_command where pointname = :name")
-    int find(String name);
+    @Query("select * FROM point_command where pointname = :name and `action` = :action")
+    PointCommand find(String name,int action);
     @Query("SELECT * from point_command")
     List<PointCommand> getAllCommand();
+    @Update
+    public void update(PointCommand command);
 }

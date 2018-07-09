@@ -41,7 +41,7 @@ import static com.amap.api.fence.GeoFenceClient.GEOFENCE_OUT;
 /**
  * @author 肖磊
  */
-public class PicklocationActivity extends AppCompatActivity  implements AMapLocationListener,GeoFenceListener,View.OnClickListener{
+public class AddPointActivity extends AppCompatActivity  implements AMapLocationListener,GeoFenceListener,View.OnClickListener{
 
     private static String GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast";
     EditText editText;
@@ -59,10 +59,10 @@ public class PicklocationActivity extends AppCompatActivity  implements AMapLoca
                          editText = layout.findViewById(R.id.name_et);
                          if (editText != null&&editText.getText() != null) {
                              String name = editText.getText().toString();
-                             mytask task = new mytask(PicklocationActivity.this,name);
+                             mytask task = new mytask(AddPointActivity.this,name);
                              task.execute();
                          }else{
-                             Toast.makeText(PicklocationActivity.this,"名称不能为空",Toast.LENGTH_LONG).show();
+                             Toast.makeText(AddPointActivity.this,"名称不能为空",Toast.LENGTH_LONG).show();
                          }
                      }
                  }).setNegativeButton("取消", new DialogInterface.OnClickListener() {

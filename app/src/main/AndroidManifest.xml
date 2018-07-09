@@ -22,7 +22,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".view.PicklocationActivity"></activity>
+        <activity android:name=".view.AddPointActivity"></activity>
 
         <service android:name="com.amap.api.location.APSService" />
 
@@ -36,7 +36,7 @@
             android:name="com.amap.api.v2.apikey"
             android:value="ed1e90bcdb2e0055e42500b1284bfa1f" />
 
-        <activity android:name=".view.ShowPointActivity">
+        <activity android:name=".view.PointListActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

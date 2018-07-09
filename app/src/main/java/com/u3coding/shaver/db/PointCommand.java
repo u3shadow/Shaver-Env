@@ -2,15 +2,12 @@ package com.u3coding.shaver.db;
 
 import android.arch.persistence.room.ColumnInfo;
 import android.arch.persistence.room.Entity;
-import android.arch.persistence.room.ForeignKey;
-import android.arch.persistence.room.PrimaryKey;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
-import java.util.NavigableMap;
 
-@Entity(tableName = "point_command")
+@Entity(tableName = "point_command",primaryKeys = {"pointname","action"})
 public class PointCommand implements Serializable{
     @NotNull
     public String getPointname() {
@@ -37,10 +34,9 @@ public class PointCommand implements Serializable{
         this.id = id;
     }
 
-    @PrimaryKey(autoGenerate = true)
     @NotNull
     private int id;
-    @ColumnInfo(name = "pointname")
+    @NotNull
     private String pointname;
     @ColumnInfo(name = "autolight")
     private int autolight;
@@ -52,7 +48,57 @@ public class PointCommand implements Serializable{
     public void setAction(int action) {
         this.action = action;
     }
-
-    @ColumnInfo(name = "action")
+    @NotNull
     private int action;
+    @ColumnInfo(name = "wifi")
+    private int wifi;
+
+    public int getWifi() {
+        return wifi;
+    }
+
+    public void setWifi(int wifi) {
+        this.wifi = wifi;
+    }
+
+    public int getGps() {
+        return gps;
+    }
+
+    public void setGps(int gps) {
+        this.gps = gps;
+    }
+
+    public int getShake() {
+        return shake;
+    }
+
+    public void setShake(int shake) {
+        this.shake = shake;
+    }
+
+    public int getBt() {
+        return bt;
+    }
+
+    public void setBt(int bt) {
+        this.bt = bt;
+    }
+
+    public int getSound() {
+        return sound;
+    }
+
+    public void setSound(int sound) {
+        this.sound = sound;
+    }
+
+    @ColumnInfo(name = "gps")
+    private int gps;
+    @ColumnInfo(name = "shake")
+    private int shake;
+    @ColumnInfo(name = "bt")
+    private int bt;
+    @ColumnInfo(name = "sound")
+    private int sound;
 }

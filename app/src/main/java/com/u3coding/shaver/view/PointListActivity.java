@@ -10,7 +10,7 @@ import com.u3coding.shaver.db.MyPoint;
 import com.u3coding.shaver.db.PointRepository;
 
 
-public class ShowPointActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
+public class PointListActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +28,7 @@ public class ShowPointActivity extends AppCompatActivity implements MyPointFragm
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
-                Intent mIntent = new Intent(this,PicklocationActivity.class);
+                Intent mIntent = new Intent(this,AddPointActivity.class);
                 startActivity(mIntent);
                 break;
         }
