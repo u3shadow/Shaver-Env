@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
 
     <application
@@ -22,7 +23,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".view.AddPointActivity"></activity>
+        <activity android:name=".view.AddPointActivity" />
 
         <service android:name="com.amap.api.location.APSService" />
 
@@ -43,8 +44,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".view.ConfigPointActivity"></activity>
-        <service android:name=".ChangeConfigService"/>
+        <activity android:name=".view.ConfigPointActivity" />
+
+        <service android:name=".service.ChangeConfigService" />
+        <service
+            android:name=".service.FrontService"
+            android:enabled="true"
+            android:exported="true"></service>
     </application>
 
 </manifest>

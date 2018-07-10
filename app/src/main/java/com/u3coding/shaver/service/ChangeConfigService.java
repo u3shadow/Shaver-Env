@@ -1,4 +1,4 @@
-package com.u3coding.shaver;
+package com.u3coding.shaver.service;
 
 import android.app.IntentService;
 import android.content.Intent;
