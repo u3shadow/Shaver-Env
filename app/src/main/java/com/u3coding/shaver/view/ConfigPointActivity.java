@@ -15,7 +15,7 @@ import com.u3coding.shaver.db.PointCommand;
 public class ConfigPointActivity extends AppCompatActivity implements View.OnClickListener{
 
     private MyPoint point;
-    private Spinner actionSp,autoLightSp,wifiSp,soundSp,shakeSp,btSp,gpsSp;
+    private Spinner actionSp,autoLightSp,wifiSp,soundSp,shakeSp,btSp;
     private TextView lati,longti,name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +50,6 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
         lati =  findViewById(R.id.latitu);
         longti =  findViewById(R.id.longtitu);
         actionSp = findViewById(R.id.location_sp);
-        gpsSp = findViewById(R.id.gps_sp);
         wifiSp = findViewById(R.id.wifi_sp);
         shakeSp = findViewById(R.id.shake_sp);
         soundSp = findViewById(R.id.sound_sp);
@@ -60,7 +59,6 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
 
     private void initView(PointCommand command){
         autoLightSp.setSelection(command.getAutolight());
-        gpsSp.setSelection(command.getGps());
         wifiSp.setSelection(command.getWifi());
         shakeSp.setSelection(command.getShake());
         soundSp.setSelection(command.getSound());
@@ -86,7 +84,7 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
                         command.setSound(soundSp.getSelectedItemPosition());
                         command.setShake(shakeSp.getSelectedItemPosition());
                         command.setWifi(wifiSp.getSelectedItemPosition());
-                        command.setGps(gpsSp.getSelectedItemPosition());
+                        command.setGps(0);
                         command.setBt(btSp.getSelectedItemPosition());
                         command.setPointname(point.getPointname());
                         command.setAutolight(pos);

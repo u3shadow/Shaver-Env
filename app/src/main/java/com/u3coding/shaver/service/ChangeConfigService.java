@@ -12,9 +12,7 @@ import android.util.Log;
 import com.amap.api.fence.GeoFence;
 import com.amap.api.fence.GeoFenceClient;
 import com.u3coding.shaver.command.AutoLightCommand;
-import com.u3coding.shaver.command.BaseCommand;
 import com.u3coding.shaver.command.BlueTeethCommand;
-import com.u3coding.shaver.command.GPSCommand;
 import com.u3coding.shaver.command.ShakeCommand;
 import com.u3coding.shaver.command.SoundCommand;
 import com.u3coding.shaver.command.WIFICommand;
@@ -70,7 +68,6 @@ public class ChangeConfigService extends IntentService {
                 new SoundCommand(command,this).handle();
                 new WIFICommand(command,this).handle();
                 new BlueTeethCommand(command,this).handle();
-                new GPSCommand(command,this).handle();
             }
         }
     }
