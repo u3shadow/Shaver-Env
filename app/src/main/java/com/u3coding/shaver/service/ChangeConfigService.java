@@ -32,7 +32,7 @@ public class ChangeConfigService extends IntentService {
 
     @Override
     protected void onHandleIntent(@Nullable Intent intent) {
-        Log.v("geofen","autolight");
+        Log.v("geofen","changeconfig");
         Bundle bundle = intent.getExtras();
         int status = bundle.getInt(GeoFence.BUNDLE_KEY_FENCESTATUS);
         String customId = bundle.getString(GeoFence.BUNDLE_KEY_CUSTOMID);

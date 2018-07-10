@@ -33,7 +33,6 @@ public class GPSCommand extends BaseCommand {
         }
     }
 
-    @SuppressLint("WrongConstant")
     @Override
     public void close() {
         Intent GPSIntent = new Intent();

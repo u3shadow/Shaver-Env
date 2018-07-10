@@ -49,10 +49,10 @@ public abstract  class BaseCommand {
 
     private void execute(int action){
         switch (action){
-            case 1:
+            case 2:
                 open();
                 break;
-            case 2:
+            case 1:
                 close();
                 break;
         }
