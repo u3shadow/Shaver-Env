@@ -33,7 +33,9 @@ import com.amap.api.maps2d.model.MyLocationStyle;
 import com.u3coding.shaver.R;
 import com.u3coding.shaver.db.MyPoint;
 import com.u3coding.shaver.db.PointRepository;
+import com.u3coding.shaver.utils.GeoFenUtil;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.amap.api.fence.GeoFenceClient.GEOFENCE_OUT;
@@ -143,20 +145,11 @@ public class AddPointActivity extends AppCompatActivity  implements AMapLocation
 
 
 
-    private void addFence(DPoint point){
-        //实例化地理围栏客户端
-        GeoFenceClient mGeoFenceClient = new GeoFenceClient(getApplicationContext());
-        //设置希望侦测的围栏触发行为，默认只侦测用户进入围栏的行为
-        //public static final int GEOFENCE_IN 进入地理围栏
-        //public static final int GEOFENCE_OUT 退出地理围栏
-        //public static final int GEOFENCE_STAYED 停留在地理围栏内10分钟
-        mGeoFenceClient.setActivateAction(GEOFENCE_OUT);
-        mGeoFenceClient.setGeoFenceListener(this);
-        point.setLatitude(screenMarker.getPosition().latitude);
-        point.setLongitude(screenMarker.getPosition().longitude);
-        mGeoFenceClient.addGeoFence(point,500F,"home");
-        mGeoFenceClient.createPendingIntent(GEOFENCE_BROADCAST_ACTION);
-    }
+    private void addFence(MyPoint point){
+         List<MyPoint> list = new ArrayList<>();
+         list.add(point);
+        GeoFenUtil.addGeoFen(list);
+   }
 
     @Override
     public void onGeoFenceCreateFinished(List<GeoFence> list, int i, String s) {
@@ -186,10 +179,7 @@ public class AddPointActivity extends AppCompatActivity  implements AMapLocation
         }
         if (!duplicate) {
             repository.insert(point);
-            DPoint point1 = new DPoint();
-            point1.setLatitude(point.getLatitude());
-            point1.setLongitude(point.getLongtitude());
-            addFence(point1);
+            addFence(point);
         }
         return null;
         }
