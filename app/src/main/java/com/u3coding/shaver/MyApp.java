@@ -20,8 +20,7 @@ public class MyApp extends Application {
         Thread thread = new Thread(new Runnable() {
             @Override
             public void run() {
-                PointRepository.init(MyApp.this);
-                List<MyPoint> points = PointRepository.getInstance().getAllPoints();
+                List<MyPoint> points = PointRepository.getInstance(MyApp.this).getAllPoints();
                 GeoFenUtil.init(MyApp.this);
                 GeoFenUtil.addGeoFen(points);
             }

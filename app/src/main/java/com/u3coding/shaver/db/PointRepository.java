@@ -1,6 +1,7 @@
 package com.u3coding.shaver.db;
 
 import android.app.Application;
+import android.content.Context;
 
 import java.util.List;
 
@@ -9,20 +10,10 @@ public class PointRepository {
     private List<MyPoint> mAllMyPoints;
     private PointDAO mPointDao;
     private static PointRepository instance;
-    private static Application app;
-    public static void init(Application application){
-        instance = new PointRepository(application);
-        app = application;
-    }
-    public static PointRepository getInstance(){
+
+    public static PointRepository getInstance(final Application application){
         if (instance == null){
-            Thread thread = new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    instance = new PointRepository(app);
-                }
-            });
-            thread.start();
+        instance = new PointRepository(application);
         }
         return instance;
     }

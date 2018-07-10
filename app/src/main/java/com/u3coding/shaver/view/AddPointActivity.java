@@ -169,7 +169,7 @@ public class AddPointActivity extends AppCompatActivity  implements AMapLocation
 
         @Override
         protected Void doInBackground(Void... voids) {
-        PointRepository repository = PointRepository.getInstance();
+        PointRepository repository = PointRepository.getInstance(getApplication());
         MyPoint point = new MyPoint();
         point.setPointname(name);
         point.setLatitude(screenMarker.getPosition().latitude);

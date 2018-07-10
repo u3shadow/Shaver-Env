@@ -26,7 +26,7 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
         actionSp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                PointCommand command = CommandRepository.getInstance().find(point.getPointname(),position);
+                PointCommand command = CommandRepository.getInstance(getApplication()).find(point.getPointname(),position);
                 if (command != null){
                     initView(command);
                 }else{
@@ -42,7 +42,6 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
         name.setText(point.getPointname());
         lati.setText("纬度:"+point.getLatitude());
         longti.setText("经度"+point.getLongtitude());
-        CommandRepository.init(getApplication());
         actionSp.setSelection(0);
     }
 
@@ -78,7 +77,7 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
                     @Override
                     public void run() {
                         boolean hasCommand = true;
-                        PointCommand command = CommandRepository.getInstance().find(point.getPointname(),actionSp.getSelectedItemPosition());
+                        PointCommand command = CommandRepository.getInstance(getApplication()).find(point.getPointname(),actionSp.getSelectedItemPosition());
                         if (command == null) {
                             command = new PointCommand();
                             hasCommand = false;
@@ -93,9 +92,9 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
                         command.setAutolight(pos);
                         command.setAction(action);
                         if (!hasCommand) {
-                            CommandRepository.getInstance().insert(command);
+                            CommandRepository.getInstance(getApplication()).insert(command);
                         }else{
-                            CommandRepository.getInstance().update(command);
+                            CommandRepository.getInstance(getApplication()).update(command);
                         }
                     }
                 });

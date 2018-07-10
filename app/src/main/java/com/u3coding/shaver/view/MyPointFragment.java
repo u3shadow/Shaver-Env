@@ -58,7 +58,7 @@ public class MyPointFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-       adapter.setmValues(PointRepository.getInstance().getAllPoints());
+       adapter.setmValues(PointRepository.getInstance(getActivity().getApplication()).getAllPoints());
        adapter.notifyDataSetChanged();
     }
 
