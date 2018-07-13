@@ -43,7 +43,11 @@
             android:value="ed1e90bcdb2e0055e42500b1284bfa1f" />
 
         <activity android:name=".view.PointListActivity">
+   <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
         <activity android:name=".view.ConfigPointActivity" />
 
@@ -54,11 +58,7 @@
             android:exported="true" />
 
         <activity android:name=".view.SplashActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
     </application>
 
