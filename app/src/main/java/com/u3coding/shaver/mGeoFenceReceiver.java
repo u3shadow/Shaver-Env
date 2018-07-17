@@ -17,12 +17,11 @@ public class mGeoFenceReceiver extends BroadcastReceiver{
     @Override
     public void onReceive(Context context, Intent intent) {
         if (intent.getAction().equals("com.u3coding.geofence.broadcast")) {
-            Log.i("geofen","staybroadcast");
             Bundle bundle = intent.getExtras();
-
             Intent mIntent = new Intent(context,ChangeConfigService.class);
             mIntent.putExtras(bundle);
-            context.startService(mIntent);
+            Log.i("geofen","geofenbroadcast"+ bundle.getInt(GeoFence.BUNDLE_KEY_FENCESTATUS));
+            ServiceStater.getInstance().startService(context,mIntent);
         }
     }
 }

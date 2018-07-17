@@ -16,7 +16,7 @@ public class GeoFenUtil {
 
     private static final String GEOFENCE_BROADCAST_ACTION = "com.u3coding.geofence.broadcast";
     private static GeoFenceClient mGeoFenceClient;
-    private static float FEN_R = 200F;
+    private static float FEN_R = 100F;
 
     public static void init(Context context){
         mGeoFenceClient = new GeoFenceClient(context);
