@@ -17,14 +17,6 @@ public class MyApp extends Application {
         super.onCreate();
         Stetho.initialize( Stetho.newInitializerBuilder(this) .enableDumpapp(Stetho.defaultDumperPluginsProvider(this)) .enableWebKitInspector(Stetho.defaultInspectorModulesProvider(this)) .build());
         startService(new Intent(this, FrontService.class));
-        Thread thread = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                List<MyPoint> points = PointRepository.getInstance(MyApp.this).getAllPoints();
-                GeoFenUtil.init(MyApp.this);
-                GeoFenUtil.addGeoFen(points);
-            }
-        });
-        thread.start();
+
     }
 }
