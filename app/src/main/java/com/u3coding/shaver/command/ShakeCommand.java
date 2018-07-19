@@ -3,7 +3,7 @@ package com.u3coding.shaver.command;
 import android.content.Context;
 import android.media.AudioManager;
 
-import com.u3coding.shaver.db.PointCommand;
+import com.u3coding.shaver.db.command.PointCommand;
 
 public class ShakeCommand extends BaseCommand {
     public ShakeCommand(PointCommand command, Context context) {

@@ -4,7 +4,7 @@ import android.content.Context;
 
 import com.amap.api.fence.GeoFenceClient;
 import com.amap.api.location.DPoint;
-import com.u3coding.shaver.db.MyPoint;
+import com.u3coding.shaver.db.point.MyPoint;
 
 import java.util.List;
 

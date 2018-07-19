@@ -1,6 +1,8 @@
-package com.u3coding.shaver.db;
+package com.u3coding.shaver.db.command;
 
 import android.app.Application;
+
+import com.u3coding.shaver.db.PointRoomDatabase;
 
 import java.util.List;
 
@@ -26,8 +28,8 @@ public class CommandRepository {
     public void insert (PointCommand command) {
         mPointCMDao.insert(command);
     }
-    public PointCommand find(String name,int action){
-      return  mPointCMDao.find(name,action);
+    public PointCommand find(String name,int action,String wifiname){
+      return  mPointCMDao.find(name,action,wifiname);
     }
     public void update(PointCommand command){
         mPointCMDao.update(command);

@@ -1,7 +1,8 @@
-package com.u3coding.shaver.db;
+package com.u3coding.shaver.db.point;
 
 import android.app.Application;
-import android.content.Context;
+
+import com.u3coding.shaver.db.PointRoomDatabase;
 
 import java.util.List;
 

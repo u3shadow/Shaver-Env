@@ -11,7 +11,7 @@ import android.widget.TextView;
 
 import com.u3coding.shaver.R;
 import com.u3coding.shaver.view.MyPointFragment.OnListFragmentInteractionListener;
-import com.u3coding.shaver.db.MyPoint;
+import com.u3coding.shaver.db.point.MyPoint;
 
 import java.util.List;
 

@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="actions">
-        <item>进入</item>
-        <item>离开</item>
-        <item>停留</item>
+        <item>连接</item>
+        <item>断开</item>
     </string-array>
         <string-array name="state">
         <item>不变</item>

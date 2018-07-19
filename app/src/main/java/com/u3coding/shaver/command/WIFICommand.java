@@ -1,10 +1,9 @@
 package com.u3coding.shaver.command;
 
 import android.content.Context;
-import android.media.AudioManager;
 import android.net.wifi.WifiManager;
 
-import com.u3coding.shaver.db.PointCommand;
+import com.u3coding.shaver.db.command.PointCommand;
 
 public class WIFICommand extends BaseCommand {
     public WIFICommand(PointCommand command, Context context) {

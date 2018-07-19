@@ -4,12 +4,7 @@ import android.app.Application;
 import android.content.Intent;
 
 import com.facebook.stetho.Stetho;
-import com.u3coding.shaver.db.MyPoint;
-import com.u3coding.shaver.db.PointRepository;
 import com.u3coding.shaver.service.FrontService;
-import com.u3coding.shaver.utils.GeoFenUtil;
-
-import java.util.List;
 
 public class MyApp extends Application {
     @Override

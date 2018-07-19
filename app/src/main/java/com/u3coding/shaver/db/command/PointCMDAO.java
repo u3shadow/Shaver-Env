@@ -1,4 +1,4 @@
-package com.u3coding.shaver.db;
+package com.u3coding.shaver.db.command;
 
 import android.arch.persistence.room.Dao;
 import android.arch.persistence.room.Insert;
@@ -14,8 +14,8 @@ public interface PointCMDAO {
 
     @Query("DELETE FROM point_command")
     void deleteAll();
-    @Query("select * FROM point_command where pointname = :name and `action` = :action")
-    PointCommand find(String name,int action);
+    @Query("select * FROM point_command where pointname = :name and `action` = :action and wifiname = :wifiname")
+    PointCommand find(String name,int action,String wifiname);
     @Query("SELECT * from point_command")
     List<PointCommand> getAllCommand();
     @Update

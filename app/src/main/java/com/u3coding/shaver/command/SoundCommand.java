@@ -7,7 +7,7 @@ import android.media.AudioManager;
 import android.os.Build;
 import android.provider.Settings;
 
-import com.u3coding.shaver.db.PointCommand;
+import com.u3coding.shaver.db.command.PointCommand;
 
 public class SoundCommand extends BaseCommand {
     public SoundCommand(PointCommand command, Context context) {

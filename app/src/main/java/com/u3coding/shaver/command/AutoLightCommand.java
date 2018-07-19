@@ -3,7 +3,7 @@ package com.u3coding.shaver.command;
 import android.content.Context;
 import android.provider.Settings;
 
-import com.u3coding.shaver.db.PointCommand;
+import com.u3coding.shaver.db.command.PointCommand;
 
 public class AutoLightCommand extends BaseCommand {
     public AutoLightCommand(PointCommand command, Context context) {

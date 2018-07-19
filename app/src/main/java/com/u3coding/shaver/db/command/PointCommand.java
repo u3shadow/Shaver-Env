@@ -1,4 +1,4 @@
-package com.u3coding.shaver.db;
+package com.u3coding.shaver.db.command;
 
 import android.arch.persistence.room.ColumnInfo;
 import android.arch.persistence.room.Entity;
@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 
-@Entity(tableName = "point_command",primaryKeys = {"pointname","action"})
+@Entity(tableName = "point_command",primaryKeys = {"pointname","action","wifiname"})
 public class PointCommand implements Serializable{
     @NotNull
     public String getPointname() {
@@ -38,6 +38,19 @@ public class PointCommand implements Serializable{
     private int id;
     @NotNull
     private String pointname;
+
+    @NotNull
+    public String getWifiname() {
+        return wifiname;
+    }
+
+    public void setWifiname(@NotNull String wifiname) {
+        this.wifiname = wifiname;
+    }
+
+    @NotNull
+    @ColumnInfo(name = "wifiname")
+    private String wifiname;
     @ColumnInfo(name = "autolight")
     private int autolight;
 

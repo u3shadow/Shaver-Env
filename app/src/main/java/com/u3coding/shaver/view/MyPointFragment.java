@@ -12,8 +12,9 @@ import android.view.ViewGroup;
 
 
 import com.u3coding.shaver.R;
-import com.u3coding.shaver.db.MyPoint;
-import com.u3coding.shaver.db.PointRepository;
+import com.u3coding.shaver.db.point.MyPoint;
+import com.u3coding.shaver.db.wifi.Wifi;
+import com.u3coding.shaver.db.wifi.WifiRepository;
 
 import java.util.ArrayList;
 
@@ -28,7 +29,7 @@ public class MyPointFragment extends Fragment {
     private static final String ARG_COLUMN_COUNT = "column-count";
     private int mColumnCount = 1;
     private OnListFragmentInteractionListener mListener;
-    private MyPointRecyclerViewAdapter adapter;
+    private MyWifiRecyclerViewAdapter adapter;
 
     /**
      * Mandatory empty constructor for the fragment manager to instantiate the
@@ -58,7 +59,7 @@ public class MyPointFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-       adapter.setmValues(PointRepository.getInstance(getActivity().getApplication()).getAllPoints());
+       adapter.setmValues(WifiRepository.getInstance(getActivity().getApplication()).getAllWifis());
        adapter.notifyDataSetChanged();
     }
 
@@ -76,7 +77,7 @@ public class MyPointFragment extends Fragment {
             } else {
                 recyclerView.setLayoutManager(new GridLayoutManager(context, mColumnCount));
             }
-            adapter = new MyPointRecyclerViewAdapter(new ArrayList<MyPoint>(),mListener,getActivity());
+            adapter = new MyWifiRecyclerViewAdapter(new ArrayList<Wifi>(),mListener,getActivity());
             recyclerView.setAdapter(adapter);
         }
         return view;

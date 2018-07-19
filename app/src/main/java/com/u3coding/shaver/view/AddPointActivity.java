@@ -14,13 +14,11 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.amap.api.fence.GeoFence;
-import com.amap.api.fence.GeoFenceClient;
 import com.amap.api.fence.GeoFenceListener;
 import com.amap.api.location.AMapLocation;
 import com.amap.api.location.AMapLocationClient;
 import com.amap.api.location.AMapLocationClientOption;
 import com.amap.api.location.AMapLocationListener;
-import com.amap.api.location.DPoint;
 import com.amap.api.maps2d.AMap;
 import com.amap.api.maps2d.CameraUpdate;
 import com.amap.api.maps2d.CameraUpdateFactory;
@@ -31,14 +29,12 @@ import com.amap.api.maps2d.model.Marker;
 import com.amap.api.maps2d.model.MarkerOptions;
 import com.amap.api.maps2d.model.MyLocationStyle;
 import com.u3coding.shaver.R;
-import com.u3coding.shaver.db.MyPoint;
-import com.u3coding.shaver.db.PointRepository;
+import com.u3coding.shaver.db.point.MyPoint;
+import com.u3coding.shaver.db.point.PointRepository;
 import com.u3coding.shaver.utils.GeoFenUtil;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static com.amap.api.fence.GeoFenceClient.GEOFENCE_OUT;
 
 /**
  * @author 肖磊

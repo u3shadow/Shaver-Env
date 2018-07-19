@@ -1,13 +1,24 @@
 package com.u3coding.shaver.view;
 
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiManager;
+import android.os.AsyncTask;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import com.u3coding.shaver.R;
-import com.u3coding.shaver.db.MyPoint;
-import com.u3coding.shaver.db.PointRepository;
+import com.u3coding.shaver.db.point.MyPoint;
+import com.u3coding.shaver.db.point.PointRepository;
+import com.u3coding.shaver.db.wifi.Wifi;
+import com.u3coding.shaver.db.wifi.WifiRepository;
 
 
 public class PointListActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
@@ -27,9 +38,74 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
-                Intent mIntent = new Intent(this,AddPointActivity.class);
-                startActivity(mIntent);
+/*                Intent mIntent = new Intent(this,AddPointActivity.class);
+                startActivity(mIntent);*/
+                AddWifi();
                 break;
+        }
+    }
+    EditText editText;
+    public void AddWifi(){
+            String pointName = "test name";
+             WifiManager wifiManager = (WifiManager)getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+                WifiInfo wifiInfo = wifiManager.getConnectionInfo();
+                String ssid = wifiInfo.getSSID();
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            final View layout = View.inflate(this, R.layout.location_layout,
+                    null);
+            builder.setTitle("保存当前wifi:"+ssid)
+                    .setView(layout)
+                    .setPositiveButton("保存", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            editText = layout.findViewById(R.id.name_et);
+                            if (editText != null&&editText.getText() != null) {
+                                String name = editText.getText().toString();
+                                mytask task = new mytask(PointListActivity.this,name,ssid);
+                                task.execute();
+                            }else{
+                                Toast.makeText(PointListActivity.this,"名称不能为空",Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    }).setNegativeButton("取消", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.dismiss();
+                }
+            }).show();
+        }
+    class mytask extends AsyncTask<Void, Void, Void> {
+        private String name;
+        private Activity activity;
+        private String ssid;
+        private boolean duplicate = false;
+        public mytask(Activity activity, String name,String ssid){
+            this.name= name;
+            this.ssid = ssid;
+            this.activity = activity;
+        }
+
+        @Override
+        protected Void doInBackground(Void... voids) {
+            WifiRepository repository = WifiRepository.getInstance(getApplication());
+            Wifi wifi = new Wifi();
+            wifi.setWifiname(ssid);
+            wifi.setWifialias(name);
+            if(repository.find(name,ssid) > 0){
+                duplicate = true;
+            }
+            if (!duplicate) {
+                repository.insert(wifi);
+            }
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void aVoid) {
+            super.onPostExecute(aVoid);
+            if (duplicate){
+                Toast.makeText(activity,"名称重复，请换一个",Toast.LENGTH_LONG).show();
+            }
         }
     }
 }

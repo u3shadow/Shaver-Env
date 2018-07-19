@@ -2,7 +2,7 @@ package com.u3coding.shaver.command;
 
 import android.content.Context;
 
-import com.u3coding.shaver.db.PointCommand;
+import com.u3coding.shaver.db.command.PointCommand;
 
 public abstract  class BaseCommand {
      protected String configName;

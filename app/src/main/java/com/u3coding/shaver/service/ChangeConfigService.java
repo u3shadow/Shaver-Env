@@ -10,16 +10,16 @@ import android.support.annotation.Nullable;
 import android.util.Log;
 
 import com.amap.api.fence.GeoFence;
-import com.amap.api.fence.GeoFenceClient;
 import com.u3coding.shaver.command.AutoLightCommand;
 import com.u3coding.shaver.command.BlueTeethCommand;
 import com.u3coding.shaver.command.ShakeCommand;
 import com.u3coding.shaver.command.SoundCommand;
-import com.u3coding.shaver.command.WIFICommand;
-import com.u3coding.shaver.db.CommandRepository;
-import com.u3coding.shaver.db.PointCommand;
+import com.u3coding.shaver.db.command.CommandRepository;
+import com.u3coding.shaver.db.command.PointCommand;
 
 public class ChangeConfigService extends IntentService {
+    public static final String WIFI_STATE = "wifi state";
+    public static final String WIFI_NAME = "wifi name";
     private Bundle bundle;
     public ChangeConfigService(){
         super("ccs");
@@ -32,24 +32,20 @@ public class ChangeConfigService extends IntentService {
     protected void onHandleIntent(@Nullable Intent intent) {
         Log.v("geofen","changeconfig");
         Bundle bundle = intent.getExtras();
-        int status = bundle.getInt(GeoFence.BUNDLE_KEY_FENCESTATUS);
+        int status = bundle.getInt(WIFI_STATE);
+        String wifiname = null;
+        if (status == 0){
+           wifiname =  intent.getStringExtra(WIFI_NAME);
+        }else{
+            wifiname = getSharedPreferences("wifi",0).getString("RECENT_WIFI","");
+        }
         String customId = bundle.getString(GeoFence.BUNDLE_KEY_CUSTOMID);
         CommandRepository repository = CommandRepository.getInstance(getApplication());
-        int action = 0;
-        switch (status) {
-            case GeoFenceClient.GEOFENCE_IN:
-                action = 0;
-                break;
-            case GeoFenceClient.GEOFENCE_OUT:
-                action = 1;
-                break;
-            case GeoFenceClient.GEOFENCE_STAYED:
-                action = 2;
-                break;
-        }
-        PointCommand command = repository.find(customId,action);
+        int action = status;
+        PointCommand command = repository.find(customId,action,wifiname);
         if (command != null) {
             changeSetting(command);
+            getSharedPreferences("wifi",0).edit().putString("RECENT_WIFI",wifiname);
         }
     }
 
@@ -66,7 +62,6 @@ public class ChangeConfigService extends IntentService {
                 new AutoLightCommand(command,this).handle();
                 new ShakeCommand(command,this).handle();
                 new SoundCommand(command,this).handle();
-                new WIFICommand(command,this).handle();
                 new BlueTeethCommand(command,this).handle();
             }
         }
