@@ -32,5 +32,8 @@ public class WifiRepository {
     public int find(String name,String ssid){
       return  mWifiDao.find(name,ssid);
     }
+    public String findname(String ssid){
+      return  mWifiDao.findname(ssid);
+    }
 
 }

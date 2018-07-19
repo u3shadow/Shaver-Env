@@ -5,6 +5,8 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
@@ -44,12 +46,24 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
                 break;
         }
     }
+    public boolean isWifi(){
+        ConnectivityManager connectivityManager = (ConnectivityManager)this.getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo wifiNetworkInfo = connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI);
+        if(wifiNetworkInfo.isConnected())
+        {
+            return true ;
+        }
+        return false ;
+    }
     EditText editText;
     public void AddWifi(){
-            String pointName = "test name";
              WifiManager wifiManager = (WifiManager)getApplicationContext().getSystemService(Context.WIFI_SERVICE);
                 WifiInfo wifiInfo = wifiManager.getConnectionInfo();
                 String ssid = wifiInfo.getSSID();
+                if (!isWifi()){
+                    Toast.makeText(this,"请先连接wifi",Toast.LENGTH_LONG).show();
+                    return;
+                }
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             final View layout = View.inflate(this, R.layout.location_layout,
                     null);

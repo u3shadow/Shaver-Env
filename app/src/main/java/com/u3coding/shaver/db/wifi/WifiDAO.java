@@ -19,4 +19,6 @@ public interface WifiDAO {
     int find(String name,String ssid);
     @Query("SELECT * from wifi_table ORDER BY wifiname ASC")
     List<Wifi> getAllWifis();
+    @Query("SELECT wifialias from wifi_table where wifiname = :ssid")
+    String findname(String ssid);
 }

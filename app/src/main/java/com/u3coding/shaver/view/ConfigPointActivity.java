@@ -9,14 +9,13 @@ import android.widget.TextView;
 
 import com.u3coding.shaver.R;
 import com.u3coding.shaver.db.command.CommandRepository;
-import com.u3coding.shaver.db.point.MyPoint;
 import com.u3coding.shaver.db.command.PointCommand;
 import com.u3coding.shaver.db.wifi.Wifi;
 
 public class ConfigPointActivity extends AppCompatActivity implements View.OnClickListener{
 
     private Wifi wifi;
-    private Spinner actionSp,autoLightSp,wifiSp,soundSp,shakeSp,btSp;
+    private Spinner actionSp,autoLightSp,soundSp,shakeSp,btSp;
     private TextView lati,longti,name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,7 +26,7 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
         actionSp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),position,"wifiname");
+                PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),position,wifi.getWifialias());
                 if (command != null){
                     initView(command);
                 }else{
@@ -49,7 +48,6 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
         lati =  findViewById(R.id.latitu);
         longti =  findViewById(R.id.longtitu);
         actionSp = findViewById(R.id.location_sp);
-        wifiSp = findViewById(R.id.wifi_sp);
         shakeSp = findViewById(R.id.shake_sp);
         soundSp = findViewById(R.id.sound_sp);
         btSp = findViewById(R.id.blueteeth_sp);
@@ -58,7 +56,6 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
 
     private void initView(PointCommand command){
         autoLightSp.setSelection(command.getAutolight());
-        wifiSp.setSelection(command.getWifi());
         shakeSp.setSelection(command.getShake());
         soundSp.setSelection(command.getSound());
         btSp.setSelection(command.getBt());
@@ -79,10 +76,11 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
                             command = new PointCommand();
                             hasCommand = false;
                         }
+                        command.setWifialias(wifi.getWifialias());
+                        command.setWifissid(wifi.getWifiname());
                         command.setAutolight(autoLightSp.getSelectedItemPosition());
                         command.setSound(soundSp.getSelectedItemPosition());
                         command.setShake(shakeSp.getSelectedItemPosition());
-                        command.setWifi(wifiSp.getSelectedItemPosition());
                         command.setGps(0);
                         command.setBt(btSp.getSelectedItemPosition());
                         command.setAutolight(pos);

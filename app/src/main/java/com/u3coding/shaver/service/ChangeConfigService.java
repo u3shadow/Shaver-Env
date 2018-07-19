@@ -16,6 +16,7 @@ import com.u3coding.shaver.command.ShakeCommand;
 import com.u3coding.shaver.command.SoundCommand;
 import com.u3coding.shaver.db.command.CommandRepository;
 import com.u3coding.shaver.db.command.PointCommand;
+import com.u3coding.shaver.db.wifi.WifiRepository;
 
 public class ChangeConfigService extends IntentService {
     public static final String WIFI_STATE = "wifi state";
@@ -39,13 +40,13 @@ public class ChangeConfigService extends IntentService {
         }else{
             wifiname = getSharedPreferences("wifi",0).getString("RECENT_WIFI","");
         }
-        String customId = bundle.getString(GeoFence.BUNDLE_KEY_CUSTOMID);
+        String wifialias = WifiRepository.getInstance(getApplication()).findname(wifiname);
         CommandRepository repository = CommandRepository.getInstance(getApplication());
         int action = status;
-        PointCommand command = repository.find(customId,action,wifiname);
+        PointCommand command = repository.find(wifiname,action,wifialias);
         if (command != null) {
             changeSetting(command);
-            getSharedPreferences("wifi",0).edit().putString("RECENT_WIFI",wifiname);
+            getSharedPreferences("wifi",0).edit().putString("RECENT_WIFI",wifiname).apply();
         }
     }
 
