@@ -28,8 +28,8 @@ public class CommandRepository {
     public void insert (PointCommand command) {
         mPointCMDao.insert(command);
     }
-    public PointCommand find(String name,int action,String wifiname){
-      return  mPointCMDao.find(name,action,wifiname);
+    public PointCommand find(String wifissid,int action,String wifialias){
+      return  mPointCMDao.find(wifissid,action,wifialias);
     }
     public void update(PointCommand command){
         mPointCMDao.update(command);

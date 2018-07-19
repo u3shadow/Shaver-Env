@@ -14,8 +14,8 @@ public interface PointCMDAO {
 
     @Query("DELETE FROM point_command")
     void deleteAll();
-    @Query("select * FROM point_command where pointname = :name and `action` = :action and wifiname = :wifiname")
-    PointCommand find(String name,int action,String wifiname);
+    @Query("select * FROM point_command where wifissid = :ssid and `action` = :action and wifialias = :wifiname")
+    PointCommand find(String ssid,int action,String wifiname);
     @Query("SELECT * from point_command")
     List<PointCommand> getAllCommand();
     @Update

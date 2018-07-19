@@ -11,22 +11,23 @@ import com.u3coding.shaver.R;
 import com.u3coding.shaver.db.command.CommandRepository;
 import com.u3coding.shaver.db.point.MyPoint;
 import com.u3coding.shaver.db.command.PointCommand;
+import com.u3coding.shaver.db.wifi.Wifi;
 
 public class ConfigPointActivity extends AppCompatActivity implements View.OnClickListener{
 
-    private MyPoint point;
+    private Wifi wifi;
     private Spinner actionSp,autoLightSp,wifiSp,soundSp,shakeSp,btSp;
     private TextView lati,longti,name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_config_point);
-        point = (MyPoint) getIntent().getExtras().getSerializable("point");
+        wifi = (Wifi) getIntent().getExtras().getSerializable("wifi");
         initSp();
         actionSp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                PointCommand command = CommandRepository.getInstance(getApplication()).find(point.getPointname(),position,"wifiname");
+                PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),position,"wifiname");
                 if (command != null){
                     initView(command);
                 }else{
@@ -39,9 +40,7 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
 
             }
         });
-        name.setText(point.getPointname());
-        lati.setText("纬度:"+point.getLatitude());
-        longti.setText("经度"+point.getLongtitude());
+        name.setText(wifi.getWifialias());
         actionSp.setSelection(0);
     }
 
@@ -75,7 +74,7 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
                     @Override
                     public void run() {
                         boolean hasCommand = true;
-                        PointCommand command = CommandRepository.getInstance(getApplication()).find(point.getPointname(),actionSp.getSelectedItemPosition(),"");
+                        PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),actionSp.getSelectedItemPosition(),wifi.getWifialias());
                         if (command == null) {
                             command = new PointCommand();
                             hasCommand = false;
@@ -86,7 +85,6 @@ public class ConfigPointActivity extends AppCompatActivity implements View.OnCli
                         command.setWifi(wifiSp.getSelectedItemPosition());
                         command.setGps(0);
                         command.setBt(btSp.getSelectedItemPosition());
-                        command.setPointname(point.getPointname());
                         command.setAutolight(pos);
                         command.setAction(action);
                         if (!hasCommand) {

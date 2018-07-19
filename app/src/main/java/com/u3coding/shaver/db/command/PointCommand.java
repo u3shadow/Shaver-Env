@@ -2,22 +2,26 @@ package com.u3coding.shaver.db.command;
 
 import android.arch.persistence.room.ColumnInfo;
 import android.arch.persistence.room.Entity;
+import android.arch.persistence.room.PrimaryKey;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 
-@Entity(tableName = "point_command",primaryKeys = {"pointname","action","wifiname"})
+@Entity(tableName = "point_command",primaryKeys = {"wifissid","action","wifialias"})
 public class PointCommand implements Serializable{
     @NotNull
-    public String getPointname() {
-        return pointname;
+    public String getWifissid() {
+        return wifissid;
     }
 
-    public void setPointname(@NotNull String pointname) {
-        this.pointname = pointname;
+    public void setWifissid(@NotNull String wifissid) {
+        this.wifissid = wifissid;
     }
 
+    @NotNull
+    @ColumnInfo(name = "wifissid")
+    private String wifissid;
     public int getAutolight() {
         return autolight;
     }
@@ -36,21 +40,19 @@ public class PointCommand implements Serializable{
 
     @NotNull
     private int id;
-    @NotNull
-    private String pointname;
 
     @NotNull
-    public String getWifiname() {
-        return wifiname;
+    public String getWifialias() {
+        return wifialias;
     }
 
-    public void setWifiname(@NotNull String wifiname) {
-        this.wifiname = wifiname;
+    public void setWifialias(@NotNull String wifialias) {
+        this.wifialias = wifialias;
     }
 
     @NotNull
-    @ColumnInfo(name = "wifiname")
-    private String wifiname;
+    @ColumnInfo(name = "wifialias")
+    private String wifialias;
     @ColumnInfo(name = "autolight")
     private int autolight;
 

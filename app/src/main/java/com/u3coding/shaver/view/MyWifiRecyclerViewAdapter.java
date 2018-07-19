@@ -38,7 +38,7 @@ public class MyWifiRecyclerViewAdapter extends RecyclerView.Adapter<MyWifiRecycl
     @Override
     public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.mItem = mValues.get(position);
-        holder.mContentView.setText(mValues.get(position).getWifiname());
+        holder.mContentView.setText(mValues.get(position).getWifialias()+":"+mValues.get(position).getWifiname());
         holder.mView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -47,7 +47,7 @@ public class MyWifiRecyclerViewAdapter extends RecyclerView.Adapter<MyWifiRecycl
                     // fragment is attached to one) that an item has been selected.
                     Intent mIntent = new Intent(context,ConfigPointActivity.class);
                     Bundle bundle = new Bundle();
-                    bundle.putSerializable("point",holder.mItem);
+                    bundle.putSerializable("wifi",holder.mItem);
                     mIntent.putExtras(bundle);
                     context.startActivity(mIntent);
                 }
