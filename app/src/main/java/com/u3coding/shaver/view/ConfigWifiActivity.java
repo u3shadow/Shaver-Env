@@ -49,7 +49,6 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         lati =  findViewById(R.id.latitu);
         longti =  findViewById(R.id.longtitu);
         actionSp = findViewById(R.id.location_sp);
-        wifiSp = findViewById(R.id.wifi_sp);
         shakeSp = findViewById(R.id.shake_sp);
         soundSp = findViewById(R.id.sound_sp);
         btSp = findViewById(R.id.blueteeth_sp);
