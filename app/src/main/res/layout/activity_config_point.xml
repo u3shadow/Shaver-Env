@@ -127,6 +127,8 @@
 />
         <SeekBar
             android:id="@+id/light_level_sb"
+            android:min="1"
+            android:max="100"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
     </LinearLayout>
@@ -152,6 +154,8 @@
 />
             <SeekBar
             android:id="@+id/sound_level_sb"
+                            android:min="1"
+            android:max="100"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
     </LinearLayout>

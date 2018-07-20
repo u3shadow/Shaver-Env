@@ -12,8 +12,10 @@ import android.util.Log;
 import com.amap.api.fence.GeoFence;
 import com.u3coding.shaver.command.AutoLightCommand;
 import com.u3coding.shaver.command.BlueTeethCommand;
+import com.u3coding.shaver.command.LightLevelCommand;
 import com.u3coding.shaver.command.ShakeCommand;
 import com.u3coding.shaver.command.SoundCommand;
+import com.u3coding.shaver.command.SoundLevelCommand;
 import com.u3coding.shaver.db.command.CommandRepository;
 import com.u3coding.shaver.db.command.PointCommand;
 import com.u3coding.shaver.db.wifi.WifiRepository;
@@ -55,6 +57,8 @@ public class ChangeConfigService extends IntentService {
                 new ShakeCommand(command,this).handle();
                 new SoundCommand(command,this).handle();
                 new BlueTeethCommand(command,this).handle();
+                new SoundLevelCommand(command,this).handle();
+                 new LightLevelCommand(command,this).handle();
     }
 
 }

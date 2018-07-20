@@ -100,6 +100,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
                         command.setAction(action);
                         command.setSound(soundSp.getSelectedItemPosition());
                         command.setLightlevelsp(lightlevelsp.getSelectedItemPosition());
+                        command.setSoundlevelsp(soundlevelsp.getSelectedItemPosition());
                         command.setSoundlevel(soundlevelSb.getProgress());
                         command.setLightlevel(lightlevelSb.getProgress());
                         if (!hasCommand) {

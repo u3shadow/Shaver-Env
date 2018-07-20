@@ -13,6 +13,8 @@ public abstract  class BaseCommand {
     public static final String SOUND = "sound";
     public static final String AUTOLIGHT = "autolight";
     public static final String GPS = "gps";
+    public static final String LIGHTLEVEL = "lightlevel";
+    public static final String SOUNDLEVEL = "soundlevel";
    private int commandAction = 0;
    private PointCommand command;
    protected Context context;
@@ -42,6 +44,12 @@ public abstract  class BaseCommand {
                 break;
             case GPS:
                 commandAction = command.getGps();
+                break;
+            case LIGHTLEVEL:
+                commandAction = command.getLightlevelsp();
+                break;
+             case SOUNDLEVEL:
+                commandAction = command.getSoundlevelsp();
                 break;
         }
         execute(commandAction);
