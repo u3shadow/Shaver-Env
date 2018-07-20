@@ -9,14 +9,14 @@
     >
 <LinearLayout
     android:orientation="vertical"
-    android:layout_margin="10dp"
-    android:layout_width="match_parent"
+    android:layout_margin="5dp"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content">
     <TextView
         android:id="@+id/name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-     
+
         android:text="name"
         tools:ignore="MissingConstraints" />
 <Spinner
@@ -28,9 +28,9 @@
 
 </LinearLayout>
  <LinearLayout
-     android:layout_width="match_parent"
+     android:layout_width="wrap_content"
      android:orientation="vertical"
-     android:layout_margin="10dp"
+     android:layout_margin="5dp"
      android:layout_height="wrap_content">
 
     <TextView
@@ -50,8 +50,8 @@
  </LinearLayout>
     <LinearLayout
         android:orientation="vertical"
-        android:layout_margin="10dp"
-        android:layout_width="match_parent"
+        android:layout_margin="5dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content">
           <TextView
         android:id="@+id/shake_tv"
@@ -66,11 +66,11 @@
         android:entries="@array/state"
         tools:ignore="MissingConstraints" />
     </LinearLayout>
- 
+
         <LinearLayout
         android:orientation="vertical"
-            android:layout_margin="10dp"
-        android:layout_width="match_parent"
+            android:layout_margin="5dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content">
 
     <TextView
@@ -88,8 +88,8 @@
         </LinearLayout>
         <LinearLayout
         android:orientation="vertical"
-            android:layout_margin="10dp"
-        android:layout_width="match_parent"
+            android:layout_margin="5dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content">
                 <TextView
         android:id="@+id/sound_tv"
@@ -109,7 +109,7 @@
         </LinearLayout>
     <LinearLayout
         android:orientation="vertical"
-        android:layout_margin="10dp"
+        android:layout_margin="5dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
             <TextView
@@ -118,20 +118,24 @@
         android:layout_height="wrap_content"
         android:text="亮度"
 />
-        
+
     <Spinner
         android:id="@+id/light_level_sp"
         android:layout_width="118dp"
         android:layout_height="27dp"
         android:entries="@array/state"
 />
+        <SeekBar
+            android:id="@+id/light_level_sb"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
         <LinearLayout
         android:orientation="vertical"
-            android:layout_margin="10dp"
+            android:layout_margin="5dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        
+
     <TextView
         android:id="@+id/sound_level_tv"
         android:layout_width="wrap_content"
@@ -146,10 +150,14 @@
         android:layout_height="28dp"
         android:entries="@array/state"
 />
+            <SeekBar
+            android:id="@+id/sound_level_sb"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
      <LinearLayout
         android:orientation="vertical"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content">
  <Button
         android:id="@+id/save_cm_bt"
@@ -158,24 +166,9 @@
         android:layout_marginBottom="16dp"
      android:layout_gravity="center"
         android:onClick="onClick"
-        android:text="Button"
+        android:text="Save command"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@+id/sound_level_tv" />
 
-     </LinearLayout>  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+     </LinearLayout>
 </LinearLayout>

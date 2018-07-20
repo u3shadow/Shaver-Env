@@ -16,7 +16,7 @@ import com.u3coding.shaver.db.wifi.Wifi;
 public class ConfigWifiActivity extends AppCompatActivity implements View.OnClickListener{
 
     private Wifi wifi;
-    private Spinner actionSp,autoLightSp,wifiSp,soundSp,shakeSp,btSp;
+    private Spinner actionSp,autoLightSp,soundSp,shakeSp,btSp;
     private TextView name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +55,6 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
 
     private void initView(PointCommand command){
         autoLightSp.setSelection(command.getAutolight());
-        wifiSp.setSelection(command.getWifi());
         shakeSp.setSelection(command.getShake());
         soundSp.setSelection(command.getSound());
         btSp.setSelection(command.getBt());
@@ -79,7 +78,6 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
                         command.setAutolight(autoLightSp.getSelectedItemPosition());
                         command.setSound(soundSp.getSelectedItemPosition());
                         command.setShake(shakeSp.getSelectedItemPosition());
-                        command.setWifi(wifiSp.getSelectedItemPosition());
                         command.setGps(0);
                         command.setBt(btSp.getSelectedItemPosition());
                         command.setWifissid(wifi.getWifiname());
