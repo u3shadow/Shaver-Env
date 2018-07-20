@@ -42,6 +42,7 @@
         <activity android:name=".view.PointListActivity">
 
        </activity>
+        <activity android:name=".view.ConfigWifiActivity"/>
         <activity android:name=".view.ConfigPointActivity" />
 
         <service android:name=".service.ChangeConfigService" />

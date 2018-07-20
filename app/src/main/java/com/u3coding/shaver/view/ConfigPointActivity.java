@@ -4,6 +4,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -15,7 +16,8 @@ import com.u3coding.shaver.db.wifi.Wifi;
 public class ConfigPointActivity extends AppCompatActivity implements View.OnClickListener{
 
     private Wifi wifi;
-    private Spinner actionSp,autoLightSp,soundSp,shakeSp,btSp;
+    private Spinner actionSp,autoLightSp,soundSp,shakeSp,btSp,soundlevelsp,lightlevelsp;
+    private SeekBar soundlevelSb,lightlevelSb;
     private TextView name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {

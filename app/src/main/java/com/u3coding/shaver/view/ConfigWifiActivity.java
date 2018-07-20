@@ -4,6 +4,8 @@ import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.Button;
+import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -16,7 +18,9 @@ import com.u3coding.shaver.db.wifi.Wifi;
 public class ConfigWifiActivity extends AppCompatActivity implements View.OnClickListener{
 
     private Wifi wifi;
-    private Spinner actionSp,autoLightSp,soundSp,shakeSp,btSp;
+    private Spinner actionSp,autoLightSp,soundSp,shakeSp,btSp,soundlevelsp,lightlevelsp;
+    private SeekBar soundlevelSb,lightlevelSb;
+    private Button save;
     private TextView name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,7 +31,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         actionSp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifialias(),position,wifi.getWifiname());
+                PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),position,wifi.getWifialias());
                 if (command != null){
                     initView(command);
                 }else{
@@ -51,6 +55,12 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         soundSp = findViewById(R.id.sound_sp);
         btSp = findViewById(R.id.blueteeth_sp);
         autoLightSp = findViewById(R.id.auto_light_sp);
+        soundlevelsp = findViewById(R.id.sound_level_sp);
+        lightlevelsp = findViewById(R.id.light_level_sp);
+        soundlevelSb = findViewById(R.id.sound_level_sb);
+        lightlevelSb = findViewById(R.id.light_level_sb);
+        save = findViewById(R.id.save_cm_bt);
+        save.setOnClickListener(this);
     }
 
     private void initView(PointCommand command){
@@ -58,6 +68,10 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         shakeSp.setSelection(command.getShake());
         soundSp.setSelection(command.getSound());
         btSp.setSelection(command.getBt());
+        soundlevelsp.setSelection(command.getSoundlevelsp());
+        lightlevelsp.setSelection(command.getLightlevelsp());
+        soundlevelSb.setProgress(command.getSoundlevel());
+        lightlevelSb.setProgress(command.getLightlevel());
     }
 
     @Override
@@ -70,7 +84,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
                     @Override
                     public void run() {
                         boolean hasCommand = true;
-                        PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),actionSp.getSelectedItemPosition(),"");
+                        PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),actionSp.getSelectedItemPosition(),wifi.getWifialias());
                         if (command == null) {
                             command = new PointCommand();
                             hasCommand = false;
@@ -84,6 +98,10 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
                         command.setWifialias(wifi.getWifialias());
                         command.setAutolight(pos);
                         command.setAction(action);
+                        command.setSound(soundSp.getSelectedItemPosition());
+                        command.setLightlevelsp(lightlevelsp.getSelectedItemPosition());
+                        command.setSoundlevel(soundlevelSb.getProgress());
+                        command.setLightlevel(lightlevelSb.getProgress());
                         if (!hasCommand) {
                             CommandRepository.getInstance(getApplication()).insert(command);
                         }else{

@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".view.ConfigPointActivity"
+    tools:context=".view.ConfigWifiActivity"
     >
 <LinearLayout
     android:orientation="vertical"
@@ -165,7 +165,6 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
      android:layout_gravity="center"
-        android:onClick="onClick"
         android:text="Save command"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@+id/sound_level_tv" />

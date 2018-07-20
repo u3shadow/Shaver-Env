@@ -116,4 +116,46 @@ public class PointCommand implements Serializable{
     private int bt;
     @ColumnInfo(name = "sound")
     private int sound;
+
+    public int getSoundlevel() {
+        return soundlevel;
+    }
+
+    public void setSoundlevel(int soundlevel) {
+        this.soundlevel = soundlevel;
+    }
+
+    public int getLightlevel() {
+        return lightlevel;
+    }
+
+    public void setLightlevel(int lightlevel) {
+        this.lightlevel = lightlevel;
+    }
+
+    @ColumnInfo(name = "soundlevel")
+    private int soundlevel;
+    @ColumnInfo(name = "lightlevel")
+    private int lightlevel;
+
+    public int getSoundlevelsp() {
+        return soundlevelsp;
+    }
+
+    public void setSoundlevelsp(int soundlevelsp) {
+        this.soundlevelsp = soundlevelsp;
+    }
+
+    public int getLightlevelsp() {
+        return lightlevelsp;
+    }
+
+    public void setLightlevelsp(int lightlevelsp) {
+        this.lightlevelsp = lightlevelsp;
+    }
+
+    @ColumnInfo(name = "soundlevelsp")
+    private int soundlevelsp;
+    @ColumnInfo(name = "lightlevelsp")
+    private int lightlevelsp;
 }
