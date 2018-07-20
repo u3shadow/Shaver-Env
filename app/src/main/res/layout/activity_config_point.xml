@@ -1,222 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".view.ConfigPointActivity"
-    tools:layout_editor_absoluteY="81dp">
-
+    >
+<LinearLayout
+    android:orientation="vertical"
+    android:layout_margin="10dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
     <TextView
         android:id="@+id/name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
+     
         android:text="name"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
         tools:ignore="MissingConstraints" />
+<Spinner
+    android:id="@+id/action_sp"
+    android:entries="@array/actions"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"></Spinner>
+
+
+</LinearLayout>
+ <LinearLayout
+     android:layout_width="match_parent"
+     android:orientation="vertical"
+     android:layout_margin="10dp"
+     android:layout_height="wrap_content">
 
     <TextView
-        android:id="@+id/latitu"
+        android:id="@+id/auto_light_tv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="26dp"
-        android:layout_marginEnd="89dp"
-        android:layout_marginStart="89dp"
-        android:text="TextView"
-        app:layout_constraintBottom_toTopOf="@+id/shake_sp"
-        app:layout_constraintEnd_toEndOf="@+id/sound_sp"
-        app:layout_constraintStart_toEndOf="@+id/sound_tv" />
-
-    <TextView
-        android:id="@+id/longtitu"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
-        android:text="TextView"
-        app:layout_constraintBottom_toBottomOf="@+id/latitu"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/latitu" />
-
-    <Spinner
-        android:id="@+id/location_sp"
-        android:layout_width="145dp"
-        android:layout_height="43dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:entries="@array/actions"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/name"
-        tools:ignore="MissingConstraints" />
-
-    <Button
-        android:id="@+id/save_cm_bt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:onClick="onClick"
-        android:text="Button"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/textView3" />
-
-    <Spinner
-        android:id="@+id/sound_sp"
-        android:layout_width="106dp"
-        android:layout_height="27dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginTop="8dp"
-        android:entries="@array/state"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/shake_sp"
-        tools:ignore="MissingConstraints" />
-
-    <Spinner
-        android:id="@+id/blueteeth_sp"
-        android:layout_width="114dp"
-        android:layout_height="30dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginTop="44dp"
-        android:entries="@array/state"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/auto_light_sp"
-        tools:ignore="MissingConstraints" />
-
-    <Spinner
-        android:id="@+id/shake_sp"
-        android:layout_width="106dp"
-        android:layout_height="28dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginTop="84dp"
-        android:entries="@array/state"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/location_sp"
+        android:text="自动亮度"
         tools:ignore="MissingConstraints" />
 
     <Spinner
         android:id="@+id/auto_light_sp"
         android:layout_width="116dp"
         android:layout_height="30dp"
-        android:layout_marginTop="24dp"
         android:entries="@array/state"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/sound_sp"
         tools:ignore="MissingConstraints" />
 
-    <TextView
+ </LinearLayout>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+          <TextView
         android:id="@+id/shake_tv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="27dp"
         android:text="来电震动模式"
-        app:layout_constraintEnd_toStartOf="@+id/shake_sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/longtitu"
         tools:ignore="MissingConstraints" />
-
-    <TextView
-        android:id="@+id/auto_light_tv"
-        android:layout_width="wrap_content"
-        android:layout_height="20dp"
-        android:layout_marginBottom="93dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="93dp"
-        android:text="自动亮度"
-        app:layout_constraintBottom_toBottomOf="@+id/textView2"
-        app:layout_constraintEnd_toStartOf="@+id/auto_light_sp"
-        app:layout_constraintHorizontal_bias="0.494"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/shake_sp"
+         <Spinner
+        android:id="@+id/shake_sp"
+        android:layout_width="106dp"
+        android:layout_height="28dp"
+        android:entries="@array/state"
         tools:ignore="MissingConstraints" />
-
-    <TextView
-        android:id="@+id/sound_tv"
-        android:layout_width="wrap_content"
-        android:layout_height="17dp"
-        android:layout_marginBottom="24dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="24dp"
-        android:text="铃声"
-        app:layout_constraintBottom_toTopOf="@+id/auto_light_tv"
-        app:layout_constraintEnd_toStartOf="@+id/sound_sp"
-        app:layout_constraintHorizontal_bias="0.46"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/shake_sp"
-        tools:ignore="MissingConstraints" />
+    </LinearLayout>
+ 
+        <LinearLayout
+        android:orientation="vertical"
+            android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
     <TextView
         android:id="@+id/blueteeth_tv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="180dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
         android:text="蓝牙"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/blueteeth_sp"
-        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="MissingConstraints" />
+               <Spinner
+        android:id="@+id/blueteeth_sp"
+        android:layout_width="114dp"
+        android:layout_height="30dp"
+        android:entries="@array/state"
+        tools:ignore="MissingConstraints" />
+        </LinearLayout>
+        <LinearLayout
+        android:orientation="vertical"
+            android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+                <TextView
+        android:id="@+id/sound_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="17dp"
+        android:text="铃声"
         tools:ignore="MissingConstraints" />
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="50dp"
-        android:text="行为"
-        app:layout_constraintEnd_toStartOf="@+id/location_sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="18dp"
-        android:text="亮度"
-        app:layout_constraintEnd_toStartOf="@+id/spinner"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/blueteeth_tv" />
-
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="29dp"
-        android:text="音量"
-        app:layout_constraintEnd_toStartOf="@+id/spinner2"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView2" />
-
     <Spinner
-        android:id="@+id/spinner"
+        android:id="@+id/sound_sp"
+        android:layout_width="106dp"
+        android:layout_height="27dp"
+        android:entries="@array/state"
+        tools:ignore="MissingConstraints" />
+
+
+        </LinearLayout>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+            <TextView
+        android:id="@+id/light_level_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="亮度"
+/>
+        
+    <Spinner
+        android:id="@+id/light_level_sp"
         android:layout_width="118dp"
         android:layout_height="27dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/blueteeth_sp" />
+        android:entries="@array/state"
+/>
+    </LinearLayout>
+        <LinearLayout
+        android:orientation="vertical"
+            android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        
+    <TextView
+        android:id="@+id/sound_level_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="音量"
+/>
+
 
     <Spinner
-        android:id="@+id/spinner2"
+        android:id="@+id/sound_level_sp"
         android:layout_width="108dp"
         android:layout_height="28dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginTop="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spinner" />
+        android:entries="@array/state"
+/>
+    </LinearLayout>
+     <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+ <Button
+        android:id="@+id/save_cm_bt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+     android:layout_gravity="center"
+        android:onClick="onClick"
+        android:text="Button"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/sound_level_tv" />
 
-</android.support.constraint.ConstraintLayout>
+     </LinearLayout>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</LinearLayout>

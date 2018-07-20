@@ -17,7 +17,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
 
     private Wifi wifi;
     private Spinner actionSp,autoLightSp,wifiSp,soundSp,shakeSp,btSp;
-    private TextView lati,longti,name;
+    private TextView name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,9 +46,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
 
     private void initSp() {
         name =  findViewById(R.id.name);
-        lati =  findViewById(R.id.latitu);
-        longti =  findViewById(R.id.longtitu);
-        actionSp = findViewById(R.id.location_sp);
+        actionSp = findViewById(R.id.action_sp);
         shakeSp = findViewById(R.id.shake_sp);
         soundSp = findViewById(R.id.sound_sp);
         btSp = findViewById(R.id.blueteeth_sp);
@@ -68,7 +66,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         switch (v.getId()){
             case R.id.save_cm_bt:
                 final int pos =  ((Spinner)findViewById(R.id.auto_light_sp)).getSelectedItemPosition();
-                final int action =  ((Spinner)findViewById(R.id.location_sp)).getSelectedItemPosition();
+                final int action =  ((Spinner)findViewById(R.id.action_sp)).getSelectedItemPosition();
                 Thread thread = new Thread(new Runnable() {
                     @Override
                     public void run() {
