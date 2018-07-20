@@ -51,21 +51,10 @@ public class ChangeConfigService extends IntentService {
     }
 
     private void changeSetting(PointCommand command) {
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (!Settings.System.canWrite(this)) {
-                Intent mintent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
-                mintent.setData(Uri.parse("package:" + getPackageName()));
-                mintent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(mintent);
-            } else {
-                //有了权限，具体的动作
-                Settings.System.putInt(getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC);
                 new AutoLightCommand(command,this).handle();
                 new ShakeCommand(command,this).handle();
                 new SoundCommand(command,this).handle();
                 new BlueTeethCommand(command,this).handle();
-            }
-        }
     }
 
 }
