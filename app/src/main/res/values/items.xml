@@ -9,4 +9,8 @@
         <item>关闭</item>
         <item>开启</item>
     </string-array>
+        <string-array name="level">
+        <item>不变</item>
+        <item>设置</item>
+    </string-array>
 </resources>

@@ -16,14 +16,14 @@
         android:id="@+id/name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-
+        android:textSize="40sp"
         android:text="name"
         tools:ignore="MissingConstraints" />
 <Spinner
     android:id="@+id/action_sp"
     android:entries="@array/actions"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"></Spinner>
+    android:layout_height="60dp"></Spinner>
 
 
 </LinearLayout>
@@ -123,7 +123,7 @@
         android:id="@+id/light_level_sp"
         android:layout_width="118dp"
         android:layout_height="27dp"
-        android:entries="@array/state"
+        android:entries="@array/level"
 />
         <SeekBar
             android:id="@+id/light_level_sb"
@@ -148,7 +148,7 @@
         android:id="@+id/sound_level_sp"
         android:layout_width="108dp"
         android:layout_height="28dp"
-        android:entries="@array/state"
+        android:entries="@array/level"
 />
             <SeekBar
             android:id="@+id/sound_level_sb"
