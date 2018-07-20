@@ -1,7 +1,10 @@
 package com.u3coding.shaver.view;
 
 import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -11,6 +14,10 @@ import android.view.View;
 import android.widget.Toast;
 
 import com.u3coding.shaver.R;
+import com.u3coding.shaver.ServiceStater;
+import com.u3coding.shaver.service.ChangeConfigService;
+
+import static com.u3coding.shaver.service.ChangeConfigService.WIFI_STATE;
 
 public class SplashActivity extends AppCompatActivity implements View.OnClickListener {
 
@@ -36,16 +43,37 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
                mintent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                startActivity(mintent);
            } else{
+               if (!isWifi()){
+                   disconnectWifiCommand();
+               }
                startActivity(new Intent(this,PointListActivity.class));
            }
         }else
         {
+            if (!isWifi()){
+                disconnectWifiCommand();
+            }
             startActivity(new Intent(this,PointListActivity.class));
         }
+    }
+
+    private void disconnectWifiCommand() {
+        Intent mIntent = new Intent(this,ChangeConfigService.class);
+        mIntent.putExtra(WIFI_STATE,1);
+        ServiceStater.getInstance().startService(this,mIntent);
     }
 
     @Override
     public void onClick(View v) {
         startActivity(new Intent(this,PointListActivity.class));
+    }
+    public boolean isWifi(){
+        ConnectivityManager connectivityManager = (ConnectivityManager)this.getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo wifiNetworkInfo = connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI);
+        if(wifiNetworkInfo.isConnected())
+        {
+            return true ;
+        }
+        return false ;
     }
 }
