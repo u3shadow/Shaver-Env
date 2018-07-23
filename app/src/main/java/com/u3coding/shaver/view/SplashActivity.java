@@ -29,13 +29,28 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
-        getPermission();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        getPermission();
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+           if (!Settings.System.canWrite(this)) {
+           } else{
+               if (!isWifi()){
+                   disconnectWifiCommand();
+               }else{
+                connectWifiCommand();
+            }
+               startActivity(new Intent(this,PointListActivity.class));
+           }
+        }else
+        {
+            if (!isWifi()){
+                disconnectWifiCommand();
+            }
+            startActivity(new Intent(this,PointListActivity.class));
+        }
     }
 
     private void getPermission() {
@@ -77,7 +92,7 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
 
     @Override
     public void onClick(View v) {
-        startActivity(new Intent(this,PointListActivity.class));
+        getPermission();
     }
     public boolean isWifi(){
         ConnectivityManager connectivityManager = (ConnectivityManager)this.getSystemService(Context.CONNECTIVITY_SERVICE);

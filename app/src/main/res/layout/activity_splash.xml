@@ -12,10 +12,11 @@
         android:layout_height="243dp"
         android:layout_marginEnd="16dp"
         android:gravity="center"
-        android:text="欢迎使用Shaver，为了基于位置来设置不同的情景模式，现在需要您授权一些必要权限，请点击下面的按钮开始授权"
+        android:text="欢迎使用Shaver，为了设置不同的情景模式，现在需要您授权一些必要权限，请点击下面的按钮开始授权"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
-        tools:layout_editor_absoluteY="61dp" />
+        tools:layout_editor_absoluteY="61dp"
+        tools:ignore="MissingConstraints" />
 
     <Button
         android:id="@+id/button"
@@ -24,5 +25,6 @@
         android:text="Button"
         android:onClick="onClick"
         tools:layout_editor_absoluteX="148dp"
-        tools:layout_editor_absoluteY="397dp" />
+        tools:layout_editor_absoluteY="397dp"
+        tools:ignore="MissingConstraints" />
 </android.support.constraint.ConstraintLayout>
