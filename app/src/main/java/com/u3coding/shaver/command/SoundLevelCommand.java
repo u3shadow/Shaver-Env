@@ -30,17 +30,8 @@ public class SoundLevelCommand extends BaseCommand {
     public void close() {
             AudioManager audioManager =
                 (AudioManager)context.getSystemService(Context.AUDIO_SERVICE);
-        audioManager.setStreamVolume(AudioManager.STREAM_RING,command.getSoundlevel(),AudioManager.FLAG_PLAY_SOUND);
-        setScreenBrightness(255.0F);
+        int soundlevel = (int) (audioManager.getStreamMaxVolume(AudioManager.STREAM_RING)*((float)command.getSoundlevel()/100));
+        audioManager.setStreamVolume(AudioManager.STREAM_RING,soundlevel,AudioManager.FLAG_PLAY_SOUND);
     }
-    private void setScreenBrightness(float value) {
-        Window mWindow = getWindow();
-        WindowManager.LayoutParams mParams = mWindow.getAttributes();
-        float f = value / 255.0F;
-        mParams.screenBrightness = f;
-        mWindow.setAttributes(mParams);
 
-        // 保存设置的屏幕亮度值
-        Settings.System.putInt(getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, (int) value);
-    }
 }
