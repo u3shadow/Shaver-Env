@@ -8,19 +8,21 @@ import android.widget.Button;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.u3coding.shaver.R;
 import com.u3coding.shaver.db.command.CommandRepository;
 import com.u3coding.shaver.db.command.PointCommand;
 import com.u3coding.shaver.db.wifi.Wifi;
 import com.u3coding.shaver.db.wifi.Wifi;
+import com.u3coding.shaver.db.wifi.WifiRepository;
 
 public class ConfigWifiActivity extends AppCompatActivity implements View.OnClickListener{
 
     private Wifi wifi;
     private Spinner actionSp,autoLightSp,soundSp,shakeSp,btSp,soundlevelsp,lightlevelsp;
     private SeekBar soundlevelSb,lightlevelSb;
-    private Button save;
+    private Button save,delete;
     private TextView name;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,7 +62,9 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         soundlevelSb = findViewById(R.id.sound_level_sb);
         lightlevelSb = findViewById(R.id.light_level_sb);
         save = findViewById(R.id.save_cm_bt);
+        delete = findViewById(R.id.delete);
         save.setOnClickListener(this);
+        delete.setOnClickListener(this);
     }
 
     private void initView(PointCommand command){
@@ -111,6 +115,11 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
                     }
                 });
                 thread.start();
+                break;
+            case R.id.delete:
+                WifiRepository.getInstance(getApplication()).delete(wifi.getWifiname());
+                Toast.makeText(this,"delete success",Toast.LENGTH_LONG).show();
+                finish();
                 break;
         }
     }

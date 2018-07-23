@@ -35,5 +35,7 @@ public class WifiRepository {
     public String findname(String ssid){
       return  mWifiDao.findname(ssid);
     }
-
+    public void delete(String wifiSSID){
+        mWifiDao.delete(wifiSSID);
+    }
 }
