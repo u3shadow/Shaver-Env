@@ -129,7 +129,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
         protected void onPostExecute(Void aVoid) {
             super.onPostExecute(aVoid);
             if (duplicate){
-                Toast.makeText(activity,"名称重复，请换一个",Toast.LENGTH_LONG).show();
+                Toast.makeText(activity,"名称或者wifi名已存在",Toast.LENGTH_LONG).show();
             }
             getSupportFragmentManager().beginTransaction().replace(R.id.frag_container,new MyPointFragment()).commit();
         }

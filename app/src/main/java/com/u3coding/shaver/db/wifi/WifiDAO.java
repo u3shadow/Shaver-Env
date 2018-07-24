@@ -17,7 +17,7 @@ public interface WifiDAO {
     @Query("DELETE FROM wifi_table where wifiname = :wifiSSID")
     void delete(String wifiSSID);
 
-    @Query("select count(*) FROM wifi_table where wifiname = :ssid and wifialias = :name")
+    @Query("select count(*) FROM wifi_table where wifiname = :ssid or wifialias = :name")
     int find(String name,String ssid);
     @Query("SELECT * from wifi_table ORDER BY wifiname ASC")
     List<Wifi> getAllWifis();
