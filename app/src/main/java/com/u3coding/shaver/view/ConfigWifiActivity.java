@@ -28,6 +28,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_config_point);
+        getSupportActionBar().setTitle(getString(R.string.config));
         wifi = (Wifi) getIntent().getExtras().getSerializable("wifi");
         initSp();
         actionSp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {

@@ -5,4 +5,7 @@
     <string name="button">授权</string>
     <string name="delete">删除环境</string>
     <string name="add_point">增加环境</string>
+    <string name="save_command">保存情景</string>
+    <string name="config">设置情景</string>
+    <string name="list">环境列表</string>
 </resources>

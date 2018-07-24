@@ -33,6 +33,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_point);
+        getSupportActionBar().setTitle(getString(R.string.list));
         container = findViewById(R.id.frag_container);
     }
 
