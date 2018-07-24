@@ -30,7 +30,7 @@
     android:layout_height="60dp"></Spinner>
 <Button
     android:id="@+id/delete"
-    android:text="DELETE"
+    android:text="@string/delete"
     android:layout_alignParentRight="true"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />

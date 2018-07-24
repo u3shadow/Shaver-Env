@@ -2,6 +2,7 @@ package com.u3coding.shaver.view;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.FragmentManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -14,6 +15,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.u3coding.shaver.R;
@@ -25,10 +27,19 @@ import com.u3coding.shaver.db.wifi.WifiRepository;
 
 public class PointListActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
 
+    private LinearLayout container;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_point);
+        container = findViewById(R.id.frag_container);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        getSupportFragmentManager().beginTransaction().replace(R.id.frag_container,new MyPointFragment()).commit();
     }
 
     @Override
@@ -61,13 +72,13 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
                 WifiInfo wifiInfo = wifiManager.getConnectionInfo();
                 String ssid = wifiInfo.getSSID();
                 if (!isWifi()){
-                    Toast.makeText(this,"请先连接wifi",Toast.LENGTH_LONG).show();
+                    Toast.makeText(this,"请先连接WIFI",Toast.LENGTH_LONG).show();
                     return;
                 }
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             final View layout = View.inflate(this, R.layout.location_layout,
                     null);
-            builder.setTitle("保存当前wifi:"+ssid)
+            builder.setTitle("保存当前WIFI:"+ssid+"")
                     .setView(layout)
                     .setPositiveButton("保存", new DialogInterface.OnClickListener() {
                         @Override
@@ -120,6 +131,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
             if (duplicate){
                 Toast.makeText(activity,"名称重复，请换一个",Toast.LENGTH_LONG).show();
             }
+            getSupportFragmentManager().beginTransaction().replace(R.id.frag_container,new MyPointFragment()).commit();
         }
     }
 }

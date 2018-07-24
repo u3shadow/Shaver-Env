@@ -10,6 +10,7 @@ import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.provider.Settings;
+import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
@@ -25,6 +26,8 @@ import static com.u3coding.shaver.service.ChangeConfigService.WIFI_STATE;
 public class SplashActivity extends AppCompatActivity implements View.OnClickListener {
 
 
+    private ViewPager pager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,48 +37,37 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
     @Override
     protected void onResume() {
         super.onResume();
+        checkPermission(false);
+    }
+
+    private void checkPermission(boolean isClick) {
         if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
            if (!Settings.System.canWrite(this)) {
+               if (isClick) {
+                   Intent mintent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
+                   mintent.setData(Uri.parse("package:" + getPackageName()));
+                   mintent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                   startActivity(mintent);
+               }
            } else{
-               if (!isWifi()){
-                   disconnectWifiCommand();
-               }else{
-                connectWifiCommand();
-            }
-               startActivity(new Intent(this,PointListActivity.class));
+               sendCommand();
            }
         }else
         {
-            if (!isWifi()){
-                disconnectWifiCommand();
-            }
-            startActivity(new Intent(this,PointListActivity.class));
+            sendCommand();
         }
     }
 
-    private void getPermission() {
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-           if (!Settings.System.canWrite(this)) {
-               Intent mintent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
-               mintent.setData(Uri.parse("package:" + getPackageName()));
-               mintent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-               startActivity(mintent);
-           } else{
-               if (!isWifi()){
-                   disconnectWifiCommand();
-               }else{
-                connectWifiCommand();
-            }
-               startActivity(new Intent(this,PointListActivity.class));
-           }
-        }else
-        {
-            if (!isWifi()){
-                disconnectWifiCommand();
-            }
-            startActivity(new Intent(this,PointListActivity.class));
-        }
+    private void sendCommand() {
+        if (!isWifi()){
+            disconnectWifiCommand();
+        }else{
+         connectWifiCommand();
+     }
+        startActivity(new Intent(this,PointListActivity.class));
+        finish();
     }
+
     private void connectWifiCommand() {
         Intent mIntent = new Intent(this,ChangeConfigService.class);
         mIntent.putExtra(WIFI_STATE,0);
@@ -92,7 +84,7 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
 
     @Override
     public void onClick(View v) {
-        getPermission();
+        checkPermission(true);
     }
     public boolean isWifi(){
         ConnectivityManager connectivityManager = (ConnectivityManager)this.getSystemService(Context.CONNECTIVITY_SERVICE);

@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">Shaver
     </string>
+    <string name="permission_text">欢迎使用Shaver，为了设置不同的情景模式，现在需要您授权一些必要权限，请点击下面的按钮开始授权</string>
+    <string name="button">授权</string>
+    <string name="delete">删除环境</string>
+    <string name="add_point">增加环境</string>
 </resources>

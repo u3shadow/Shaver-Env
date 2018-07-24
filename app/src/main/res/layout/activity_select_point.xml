@@ -1,21 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".view.PointListActivity">
 
-    <fragment
-        android:id="@+id/frag"
-        android:name="com.u3coding.shaver.view.MyPointFragment"
+    <LinearLayout
+        android:id="@+id/frag_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
         app:layout_constraintTop_toBottomOf="@+id/add_bt" />
-    <Button
-        android:text="add point"
+
+    <android.support.design.widget.FloatingActionButton
         android:id="@+id/add_bt"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:src="@drawable/add"
         android:onClick="onClick"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-</android.support.constraint.ConstraintLayout>
+        android:scaleType="centerInside"
+        android:layout_marginBottom="24dp"
+        android:layout_marginEnd="28dp"
+        android:translationZ="5dp"
+        android:layout_gravity="bottom|right"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+</FrameLayout>
