@@ -52,9 +52,12 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
-/*                Intent mIntent = new Intent(this,AddPointActivity.class);
-                startActivity(mIntent);*/
-                AddWifi();
+                int count = getSharedPreferences("wifi",0).getInt("wificount",0);
+                if (count >= 2){
+                    Toast.makeText(this,"环境数已达上限，请购买完整版",Toast.LENGTH_LONG).show();
+                }else {
+                    AddWifi();
+                }
                 break;
         }
     }
@@ -131,6 +134,11 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
             super.onPostExecute(aVoid);
             if (duplicate){
                 Toast.makeText(activity,"名称或者wifi名已存在",Toast.LENGTH_LONG).show();
+            }else{
+
+                int count = getSharedPreferences("wifi",0).getInt("wificount",0);
+                count++;
+                getSharedPreferences("wifi",0).edit().putInt("wificount",count);
             }
             getSupportFragmentManager().beginTransaction().replace(R.id.frag_container,new MyPointFragment()).commit();
         }
