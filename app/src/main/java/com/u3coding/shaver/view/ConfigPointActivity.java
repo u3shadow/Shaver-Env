@@ -7,6 +7,7 @@ import android.widget.AdapterView;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.u3coding.shaver.R;
 import com.u3coding.shaver.db.command.CommandRepository;

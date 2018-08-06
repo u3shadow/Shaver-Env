@@ -116,6 +116,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
                     }
                 });
                 thread.start();
+                Toast.makeText(this,"保存成功",Toast.LENGTH_LONG).show();
                 break;
             case R.id.delete:
                 WifiRepository.getInstance(getApplication()).delete(wifi.getWifiname());
