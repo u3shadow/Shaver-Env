@@ -54,7 +54,7 @@
         android:textSize="22sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="自动亮度"
+        android:text="@string/autolight"
         tools:ignore="MissingConstraints" />
 
     <Spinner
@@ -75,7 +75,7 @@
         android:layout_width="wrap_content"
               android:textSize="22sp"
         android:layout_height="wrap_content"
-        android:text="来电震动模式"
+        android:text="@string/shack_mode"
         tools:ignore="MissingConstraints" />
          <Spinner
         android:id="@+id/shake_sp"
@@ -96,7 +96,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="22sp"
-        android:text="蓝牙"
+        android:text="@string/blueteeth"
         tools:ignore="MissingConstraints" />
                <Spinner
         android:id="@+id/blueteeth_sp"
@@ -115,7 +115,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
                     android:textSize="22sp"
-        android:text="铃声"
+        android:text="@string/ring_mode"
         tools:ignore="MissingConstraints" />
 
     <Spinner
@@ -137,7 +137,7 @@
                 android:textSize="22sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="亮度"
+        android:text="@string/light_level"
 />
 
     <Spinner
@@ -164,7 +164,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="22sp"
-        android:text="音量"
+        android:text="@string/sound_level"
 />
 
 

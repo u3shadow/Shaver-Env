@@ -1,11 +1,28 @@
 <resources>
     <string name="app_name">Shaver
     </string>
-    <string name="permission_text">欢迎使用Shaver，为了设置不同的情景模式，现在需要您授权一些必要权限，请点击下面的按钮开始授权</string>
-    <string name="button">授权</string>
-    <string name="delete">删除环境</string>
-    <string name="add_point">增加环境</string>
-    <string name="save_command">保存情景</string>
-    <string name="config">设置情景</string>
-    <string name="list">环境列表</string>
+    <string name="permission_text">Welcome to Shaver，we need some promission to work，please click below button to start</string>
+    <string name="button">Give permission</string>
+    <string name="delete">DeleteConfig</string>
+    <string name="add_point">AddConfig</string>
+    <string name="save_command">SaveConfig</string>
+    <string name="config">SetCongfig</string>
+    <string name="list">EnviromentList</string>
+    <string name="vip_limit">Enviroment number is reach limit,buy donation version to add more</string>
+    <string name="vippackage">com.u3coding.shavervip</string>
+    <string name="please_connect_wifi">please connect to wifi first</string>
+    <string name="save_wifi">Save current WIFI:</string>
+    <string name="save">save</string>
+    <string name="name_not_null">name can not be null</string>
+    <string name="cancel_save">cancel</string>
+    <string name="name_or_wifi_conflict">name or wifi ssid is confilict</string>
+    <string name="name_string">name：</string>
+    <string name="save_success">save success</string>
+    <string name="delete_success">delete success</string>
+    <string name="autolight">Adaptive Brightness</string>
+    <string name="shack_mode">Shack mode</string>
+    <string name="blueteeth">Bluetooth</string>
+    <string name="ring_mode">Ring mode</string>
+    <string name="light_level">Brightness level</string>
+    <string name="sound_level">Sound volume</string>
 </resources>

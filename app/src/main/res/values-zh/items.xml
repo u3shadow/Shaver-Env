@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="actions">
+        <item>进入</item>
+        <item>离开</item>
+    </string-array>
+        <string-array name="state">
+        <item>不变</item>
+        <item>关闭</item>
+        <item>开启</item>
+    </string-array>
+        <string-array name="level">
+        <item>不变</item>
+        <item>设置</item>
+    </string-array>
+</resources>

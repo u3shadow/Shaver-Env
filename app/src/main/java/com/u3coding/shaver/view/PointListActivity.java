@@ -8,11 +8,13 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.Uri;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -47,14 +49,29 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     public void onListFragmentInteraction(MyPoint item) {
 
     }
+    public void launchAppDetail(String appPkg, String marketPkg) {
+        try {
+            if (TextUtils.isEmpty(appPkg)){ return;}
 
+            Uri uri = Uri.parse("market://details?id=" + appPkg);
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            if (!TextUtils.isEmpty(marketPkg)) {
+                intent.setPackage(marketPkg);
+            }
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
     @Override
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
                 int count = getSharedPreferences("wifi",0).getInt("wificount",0);
                 if (count >= 2){
-                    Toast.makeText(this,"环境数已达上限，请购买完整版",Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, R.string.vip_limit,Toast.LENGTH_LONG).show();
+                    launchAppDetail(getString(R.string.vippackage),getString(R.string.vippackage));
                 }else {
                     AddWifi();
                 }
@@ -76,15 +93,15 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
                 WifiInfo wifiInfo = wifiManager.getConnectionInfo();
                 String ssid = wifiInfo.getSSID();
                 if (!isWifi()){
-                    Toast.makeText(this,"请先连接WIFI",Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, R.string.please_connect_wifi,Toast.LENGTH_LONG).show();
                     return;
                 }
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             final View layout = View.inflate(this, R.layout.location_layout,
                     null);
-            builder.setTitle("保存当前WIFI:"+ssid+"")
+            builder.setTitle(getString(R.string.save_wifi)+ssid+"")
                     .setView(layout)
-                    .setPositiveButton("保存", new DialogInterface.OnClickListener() {
+                    .setPositiveButton(R.string.save, new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
                             editText = layout.findViewById(R.id.name_et);
@@ -93,10 +110,10 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
                                 mytask task = new mytask(PointListActivity.this,name,ssid);
                                 task.execute();
                             }else{
-                                Toast.makeText(PointListActivity.this,"名称不能为空",Toast.LENGTH_LONG).show();
+                                Toast.makeText(PointListActivity.this, R.string.name_not_null,Toast.LENGTH_LONG).show();
                             }
                         }
-                    }).setNegativeButton("取消", new DialogInterface.OnClickListener() {
+                    }).setNegativeButton(R.string.cancel_save, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     dialog.dismiss();
@@ -133,7 +150,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
         protected void onPostExecute(Void aVoid) {
             super.onPostExecute(aVoid);
             if (duplicate){
-                Toast.makeText(activity,"名称或者wifi名已存在",Toast.LENGTH_LONG).show();
+                Toast.makeText(activity, R.string.name_or_wifi_conflict,Toast.LENGTH_LONG).show();
             }else{
 
                 int count = getSharedPreferences("wifi",0).getInt("wificount",0);

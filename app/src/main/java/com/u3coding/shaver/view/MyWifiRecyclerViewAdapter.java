@@ -38,7 +38,7 @@ public class MyWifiRecyclerViewAdapter extends RecyclerView.Adapter<MyWifiRecycl
     @Override
     public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.mItem = mValues.get(position);
-        holder.mContentView.setText("名称："+mValues.get(position).getWifialias()+"("+mValues.get(position).getWifiname()+")");
+        holder.mContentView.setText(context.getString(R.string.name_string)+mValues.get(position).getWifialias()+"("+mValues.get(position).getWifiname()+")");
         holder.mView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

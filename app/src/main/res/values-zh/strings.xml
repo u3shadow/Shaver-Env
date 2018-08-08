@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Shaver
+    </string>
+    <string name="permission_text">欢迎使用Shaver，为了设置不同的情景模式，现在需要您授权一些必要权限，请点击下面的按钮开始授权</string>
+    <string name="button">授权</string>
+    <string name="delete">删除环境</string>
+    <string name="add_point">增加环境</string>
+    <string name="save_command">保存情景</string>
+    <string name="config">设置情景</string>
+    <string name="list">环境列表</string>
+    <string name="vip_limit">环境数已达上限，请购买完整版</string>
+    <string name="vippackage">com.u3coding.shavervip</string>
+    <string name="please_connect_wifi">请先连接WIFI</string>
+    <string name="save_wifi">保存当前WIFI:</string>
+    <string name="save">保存</string>
+    <string name="name_not_null">名称不能为空</string>
+    <string name="cancel_save">取消</string>
+    <string name="name_or_wifi_conflict">名称或者wifi名已存在</string>
+    <string name="name_string">名称：</string>
+    <string name="save_success">保存成功</string>
+    <string name="delete_success">delete success</string>
+    <string name="autolight">自动亮度</string>
+    <string name="shack_mode">来电震动模式</string>
+    <string name="blueteeth">蓝牙</string>
+    <string name="ring_mode">铃声</string>
+    <string name="light_level">亮度</string>
+    <string name="sound_level">音量</string>
+</resources>
