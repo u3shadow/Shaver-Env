@@ -3,9 +3,12 @@ package com.u3coding.shaver.view;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.FragmentManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -26,9 +29,13 @@ import com.u3coding.shaver.db.point.PointRepository;
 import com.u3coding.shaver.db.wifi.Wifi;
 import com.u3coding.shaver.db.wifi.WifiRepository;
 
+import java.util.Iterator;
+import java.util.List;
+
 
 public class PointListActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
 
+    private static final int LIMITNUM = 2;
     private LinearLayout container;
 
     @Override
@@ -50,32 +57,43 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
 
     }
     public void launchAppDetail(String appPkg, String marketPkg) {
+        final String appPackageName = "com.u3coding.shavervip";
         try {
-            if (TextUtils.isEmpty(appPkg)){ return;}
-
-            Uri uri = Uri.parse("market://details?id=" + appPkg);
-            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-            if (!TextUtils.isEmpty(marketPkg)) {
-                intent.setPackage(marketPkg);
-            }
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-        } catch (Exception e) {
-            e.printStackTrace();
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + appPackageName)));
+        } catch (android.content.ActivityNotFoundException anfe) {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("http://play.google.com/store/apps/details?id=" + appPackageName)));
         }
+    }
+    public static boolean isApplicationAvilible(Context context) {
+        PackageManager packageManager = context.getPackageManager();// 获取packagemanager
+        List<PackageInfo> pinfo = packageManager.getInstalledPackages(0);// 获取所有已安装程序的包信息
+        if (pinfo != null) {
+            for (int i = 0; i < pinfo.size(); i++) {
+                String pn = pinfo.get(i).packageName;
+                if (context.getString(R.string.vippackage).equals(pn)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
     @Override
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
                 int count = getSharedPreferences("wifi",0).getInt("wificount",0);
-                if (count >= 2){
-                    Toast.makeText(this, R.string.vip_limit,Toast.LENGTH_LONG).show();
-                    launchAppDetail(getString(R.string.vippackage),getString(R.string.vippackage));
+                if (count >= LIMITNUM){
+                    if(!isApplicationAvilible(this)) {
+                        Toast.makeText(this, R.string.vip_limit, Toast.LENGTH_LONG).show();
+                        launchAppDetail(getString(R.string.vippackage), getString(R.string.vippackage));
+                    }else{
+                        AddWifi();
+                    }
                 }else {
                     AddWifi();
                 }
                 break;
+                default:break;
         }
     }
     public boolean isWifi(){
@@ -89,43 +107,48 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     }
     EditText editText;
     public void AddWifi(){
-             WifiManager wifiManager = (WifiManager)getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-                WifiInfo wifiInfo = wifiManager.getConnectionInfo();
-                String ssid = wifiInfo.getSSID();
-                if (!isWifi()){
-                    Toast.makeText(this, R.string.please_connect_wifi,Toast.LENGTH_LONG).show();
-                    return;
-                }
-            AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            final View layout = View.inflate(this, R.layout.location_layout,
-                    null);
-            builder.setTitle(getString(R.string.save_wifi)+ssid+"")
-                    .setView(layout)
-                    .setPositiveButton(R.string.save, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            editText = layout.findViewById(R.id.name_et);
-                            if (editText != null&&editText.getText() != null) {
-                                String name = editText.getText().toString();
-                                mytask task = new mytask(PointListActivity.this,name,ssid);
-                                task.execute();
-                            }else{
-                                Toast.makeText(PointListActivity.this, R.string.name_not_null,Toast.LENGTH_LONG).show();
-                            }
-                        }
-                    }).setNegativeButton(R.string.cancel_save, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    dialog.dismiss();
-                }
-            }).show();
+        WifiManager wifiManager = (WifiManager)getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        WifiInfo wifiInfo = wifiManager.getConnectionInfo();
+        String ssid = wifiInfo.getSSID();
+        if (!isWifi()){
+            Toast.makeText(this, R.string.please_connect_wifi,Toast.LENGTH_LONG).show();
+            return;
         }
+        showSaveDialog(ssid);
+    }
+
+    private void showSaveDialog(String ssid) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        final View layout = View.inflate(this, R.layout.location_layout,
+                null);
+        builder.setTitle(getString(R.string.save_wifi)+ssid+"")
+                .setView(layout)
+                .setPositiveButton(R.string.save, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        editText = layout.findViewById(R.id.name_et);
+                        if (editText != null&&editText.getText() != null) {
+                            String name = editText.getText().toString();
+                            mytask task = new mytask(PointListActivity.this,name,ssid);
+                            task.execute();
+                        }else{
+                            Toast.makeText(PointListActivity.this, R.string.name_not_null,Toast.LENGTH_LONG).show();
+                        }
+                    }
+                }).setNegativeButton(R.string.cancel_save, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        }).show();
+    }
+
     class mytask extends AsyncTask<Void, Void, Void> {
         private String name;
         private Activity activity;
         private String ssid;
         private boolean duplicate = false;
-        public mytask(Activity activity, String name,String ssid){
+        mytask(Activity activity, String name,String ssid){
             this.name= name;
             this.ssid = ssid;
             this.activity = activity;
@@ -152,10 +175,9 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
             if (duplicate){
                 Toast.makeText(activity, R.string.name_or_wifi_conflict,Toast.LENGTH_LONG).show();
             }else{
-
                 int count = getSharedPreferences("wifi",0).getInt("wificount",0);
                 count++;
-                getSharedPreferences("wifi",0).edit().putInt("wificount",count);
+                getSharedPreferences("wifi",0).edit().putInt("wificount",count).apply();
             }
             getSupportFragmentManager().beginTransaction().replace(R.id.frag_container,new MyPointFragment()).commit();
         }
