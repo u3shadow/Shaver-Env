@@ -18,15 +18,9 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".view.AddPointActivity" />
 
         <service android:name="com.amap.api.location.APSService" />
 
-        <receiver android:name=".mGeoFenceReceiver">
-            <intent-filter>
-                <action android:name="com.u3coding.geofence.broadcast" />
-            </intent-filter>
-        </receiver>
         <receiver android:name=".WifiStateRecevier">
             <intent-filter>
                 <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
@@ -43,7 +37,6 @@
 
        </activity>
         <activity android:name=".view.ConfigWifiActivity"/>
-        <activity android:name=".view.ConfigPointActivity" />
 
         <service android:name=".service.ChangeConfigService" />
         <service
@@ -55,7 +48,7 @@
 
              <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
+                <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

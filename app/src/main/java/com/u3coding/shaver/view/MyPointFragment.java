@@ -18,12 +18,6 @@ import com.u3coding.shaver.db.wifi.WifiRepository;
 
 import java.util.ArrayList;
 
-/**
- * A fragment representing a list of Items.
- * <p/>
- * Activities containing this fragment MUST implement the {@link OnListFragmentInteractionListener}
- * interface.
- */
 public class MyPointFragment extends Fragment {
 
     private static final String ARG_COLUMN_COUNT = "column-count";
@@ -31,20 +25,7 @@ public class MyPointFragment extends Fragment {
     private OnListFragmentInteractionListener mListener;
     private MyWifiRecyclerViewAdapter adapter;
 
-    /**
-     * Mandatory empty constructor for the fragment manager to instantiate the
-     * fragment (e.g. upon screen orientation changes).
-     */
-    public MyPointFragment() {
-    }
-
-    @SuppressWarnings("unused")
-    public static MyPointFragment newInstance(int columnCount) {
-        MyPointFragment fragment = new MyPointFragment();
-        Bundle args = new Bundle();
-        args.putInt(ARG_COLUMN_COUNT, columnCount);
-        fragment.setArguments(args);
-        return fragment;
+   public MyPointFragment() {
     }
 
     @Override
@@ -77,7 +58,7 @@ public class MyPointFragment extends Fragment {
             } else {
                 recyclerView.setLayoutManager(new GridLayoutManager(context, mColumnCount));
             }
-            adapter = new MyWifiRecyclerViewAdapter(new ArrayList<Wifi>(),mListener,getActivity());
+            adapter = new MyWifiRecyclerViewAdapter(new ArrayList<>(),mListener,getActivity());
             recyclerView.setAdapter(adapter);
         }
         return view;
@@ -101,16 +82,6 @@ public class MyPointFragment extends Fragment {
         mListener = null;
     }
 
-    /**
-     * This interface must be implemented by activities that contain this
-     * fragment to allow an interaction in this fragment to be communicated
-     * to the activity and potentially other fragments contained in that
-     * activity.
-     * <p/>
-     * See the Android Training lesson <a href=
-     * "http://developer.android.com/training/basics/fragments/communicating.html"
-     * >Communicating with Other Fragments</a> for more information.
-     */
     public interface OnListFragmentInteractionListener {
         void onListFragmentInteraction(MyPoint item);
     }
