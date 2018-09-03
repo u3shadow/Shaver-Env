@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
@@ -24,6 +25,7 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.u3coding.shaver.R;
+import com.u3coding.shaver.WifiStateRecevier;
 import com.u3coding.shaver.db.point.MyPoint;
 import com.u3coding.shaver.db.point.PointRepository;
 import com.u3coding.shaver.db.wifi.Wifi;
@@ -37,6 +39,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
 
     private static final int LIMITNUM = 2;
     private LinearLayout container;
+    private WifiStateRecevier reciver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +47,10 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
         setContentView(R.layout.activity_select_point);
         getSupportActionBar().setTitle(getString(R.string.list));
         container = findViewById(R.id.frag_container);
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
+       reciver =  new WifiStateRecevier();
+        registerReceiver(reciver,filter);
     }
 
     @Override
@@ -120,6 +127,12 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
             return;
         }
         showSaveDialog(ssid);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        unregisterReceiver(reciver);
     }
 
     private void showSaveDialog(String ssid) {

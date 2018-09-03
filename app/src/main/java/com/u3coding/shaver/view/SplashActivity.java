@@ -3,6 +3,7 @@ package com.u3coding.shaver.view;
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -18,6 +19,7 @@ import android.widget.Toast;
 
 import com.u3coding.shaver.R;
 import com.u3coding.shaver.ServiceStater;
+import com.u3coding.shaver.WifiStateRecevier;
 import com.u3coding.shaver.service.ChangeConfigService;
 
 import static com.u3coding.shaver.service.ChangeConfigService.WIFI_NAME;
@@ -32,6 +34,7 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+
     }
 
     @Override
