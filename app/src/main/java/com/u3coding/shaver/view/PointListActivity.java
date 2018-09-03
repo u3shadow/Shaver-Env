@@ -57,7 +57,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
 
     }
     public void launchAppDetail(String appPkg, String marketPkg) {
-        final String appPackageName = "com.u3coding.shavervip";
+        final String appPackageName = getString(R.string.vippackage);
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + appPackageName)));
         } catch (android.content.ActivityNotFoundException anfe) {
@@ -81,21 +81,26 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
-                int count = getSharedPreferences("wifi",0).getInt("wificount",0);
-                if (count >= LIMITNUM){
-                    if(!isApplicationAvilible(this)) {
-                        Toast.makeText(this, R.string.vip_limit, Toast.LENGTH_LONG).show();
-                        launchAppDetail(getString(R.string.vippackage), getString(R.string.vippackage));
-                    }else{
-                        AddWifi();
-                    }
-                }else {
-                    AddWifi();
-                }
+                judgeLimit();
                 break;
                 default:break;
         }
     }
+
+    private void judgeLimit() {
+        int count = getSharedPreferences("wifi",0).getInt("wificount",0);
+        if (count >= LIMITNUM){
+            if(!isApplicationAvilible(this)) {
+                Toast.makeText(this, R.string.vip_limit, Toast.LENGTH_LONG).show();
+                launchAppDetail(getString(R.string.vippackage), getString(R.string.vippackage));
+            }else{
+                AddWifi();
+            }
+        }else {
+            AddWifi();
+        }
+    }
+
     public boolean isWifi(){
         ConnectivityManager connectivityManager = (ConnectivityManager)this.getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo wifiNetworkInfo = connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI);

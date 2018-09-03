@@ -52,9 +52,6 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
            } else{
                sendCommand();
            }
-        }else
-        {
-            sendCommand();
         }
     }
 
