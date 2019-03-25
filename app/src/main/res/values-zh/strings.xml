@@ -25,4 +25,5 @@
     <string name="ring_mode">铃声</string>
     <string name="light_level">亮度</string>
     <string name="sound_level">音量</string>
+    <string name="not_distrubt_permission">请允许修改勿扰状态</string>
 </resources>

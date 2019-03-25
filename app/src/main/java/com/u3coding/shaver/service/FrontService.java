@@ -20,7 +20,7 @@ public class FrontService extends Service {
                 notiIntent,0);
         Notification notification = new Notification.Builder(this).setContentIntent(pendingIntent).build();
         startForeground(1,notification);
-        return super.onStartCommand(intent, flags, startId);
+        return START_STICKY;
     }
 
     @Nullable
