@@ -1,0 +1,6 @@
+
+bsquid:UselessImportCheck"9Remove this unused import 'android.content.IntentFilter'.(ò³ñ£ÿÿÿÿÿ
+Esquid:S1068 ")Remove this unused "pager" private field.(ğüŞ°úÿÿÿÿ
+ksquid:UselessImportCheck"BRemove this unused import 'com.u3coding.shaver.WifiStateRecevier'.(“¾Ïûÿÿÿÿ
+Xsquid:S1126j"AReplace this if-then-else statement by a single return statement.(šõ¦ö
+Vsquid:UselessImportCheck"-Remove this unused import 'android.Manifest'.(¦øïúÿÿÿÿ

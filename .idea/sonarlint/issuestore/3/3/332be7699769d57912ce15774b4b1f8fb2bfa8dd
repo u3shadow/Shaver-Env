@@ -1,0 +1,7 @@
+
+Esquid:S1068")Remove this unused "start" private field.(ó¦‰øÿÿÿÿ
+osquid:S3008"SRename this field "INSTANCE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷â¼¯ùÿÿÿÿ
+squid:S11865"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(¸ÜÒÄøÿÿÿÿ
+Asquid:S1068"+Remove this unused "context" private field.(êİç
+˜squid:S1186*"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úÑ¯¤
+˜squid:S1186:"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(×İŠÎ

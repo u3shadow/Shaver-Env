@@ -14,6 +14,7 @@ import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
+import android.net.wifi.WifiConfiguration;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
@@ -103,7 +104,8 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
-                judgeLimit();
+                AddWifi();
+               // judgeLimit();
                 break;
                 default:break;
         }
@@ -134,9 +136,19 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     }
     EditText editText;
     public void AddWifi(){
-        WifiManager wifiManager = (WifiManager)getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        WifiInfo wifiInfo = wifiManager.getConnectionInfo();
-        String ssid = wifiInfo.getSSID();
+        String ssid;
+        WifiManager my_wifiManager = ((WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE));
+        assert my_wifiManager != null;
+        WifiInfo wifiInfo = my_wifiManager.getConnectionInfo();
+        ssid = wifiInfo.getSSID();
+        int networkId = wifiInfo.getNetworkId();
+        List<WifiConfiguration> configuredNetworks = my_wifiManager.getConfiguredNetworks();
+        for (WifiConfiguration wifiConfiguration:configuredNetworks){
+            if (wifiConfiguration.networkId==networkId){
+                ssid=wifiConfiguration.SSID;
+                break;
+            }
+        }
         if (!isWifi()){
             Toast.makeText(this, R.string.please_connect_wifi,Toast.LENGTH_LONG).show();
             return;

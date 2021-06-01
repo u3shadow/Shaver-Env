@@ -1,0 +1,5 @@
+
+U"squid:SwitchLastCaseIsDefaultCheck;""Add a default case to this switch.(ë´åÝþÿÿÿÿ
+U"squid:SwitchLastCaseIsDefaultCheck""Add a default case to this switch.(â’Œ•øÿÿÿÿ
+gsquid:S1301;"KReplace this "switch" statement by "if" statements to increase readability.(ë´åÝþÿÿÿÿ
+rsquid:S1450	"[Remove the "commandClass" field and declare it as a local variable in the relevant methods.(Ë•è¶
