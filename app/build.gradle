@@ -10,8 +10,8 @@ android {
         applicationId "com.u3coding.shaver"
         minSdkVersion 21
         targetSdkVersion 31
-        versionCode 4
-        versionName "1.0.2"
+        versionCode 7
+        versionName "1.0.8"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
