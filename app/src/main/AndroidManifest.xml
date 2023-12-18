@@ -5,10 +5,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -22,8 +22,6 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <service android:name="com.amap.api.location.APSService" />
-
         <meta-data
             android:name="com.amap.api.v2.apikey"
             android:value="ed1e90bcdb2e0055e42500b1284bfa1f" />
@@ -32,7 +30,8 @@
 
        </activity>
         <activity android:name=".view.ConfigWifiActivity"/>
-        <receiver android:name=".WifiStateRecevier">
+        <receiver android:name=".WifiStateRecevier"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.net.wifi.STATE_CHANGE"/>
             </intent-filter>
@@ -43,7 +42,7 @@
             android:enabled="true"
             android:exported="true" />
 
-        <activity android:name=".view.SplashActivity">
+        <activity android:name=".view.SplashActivity" android:exported="true">
 
              <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
