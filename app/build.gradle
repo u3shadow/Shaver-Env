@@ -6,7 +6,18 @@ apply plugin: 'kotlin-android-extensions'
 
 android {
     compileSdkVersion 31
+    signingConfigs {
+        u3coding {
+            keyAlias 'u3coding'
+            keyPassword 'u3coding'
+            storeFile file('../../u3coding.keystore')
+            storePassword 'u3coding'
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+    }
     defaultConfig {
+        signingConfig signingConfigs.u3coding
         applicationId "com.u3coding.shaver"
         minSdkVersion 21
         targetSdkVersion 31
@@ -28,6 +39,7 @@ android {
         checkReleaseBuilds false
         abortOnError false
     }
+    namespace 'com.u3coding.shaver'
 }
 
 dependencies {
