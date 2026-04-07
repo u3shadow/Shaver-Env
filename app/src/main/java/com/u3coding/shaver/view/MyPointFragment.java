@@ -17,6 +17,7 @@ import com.u3coding.shaver.db.wifi.Wifi;
 import com.u3coding.shaver.db.wifi.WifiRepository;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MyPointFragment extends Fragment {
 
@@ -24,6 +25,8 @@ public class MyPointFragment extends Fragment {
     private int mColumnCount = 1;
     private OnListFragmentInteractionListener mListener;
     private MyWifiRecyclerViewAdapter adapter;
+    private View emptyView;
+    private RecyclerView recyclerView;
 
    public MyPointFragment() {
     }
@@ -40,19 +43,22 @@ public class MyPointFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-       adapter.setmValues(WifiRepository.getInstance(getActivity().getApplication()).getAllWifis());
+       List<Wifi> wifis = WifiRepository.getInstance(getActivity().getApplication()).getAllWifis();
+       adapter.setmValues(wifis);
        adapter.notifyDataSetChanged();
+       updateEmptyView(wifis);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_mypoint_list, container, false);
+        emptyView = view.findViewById(R.id.empty_view);
+        recyclerView = view.findViewById(R.id.list);
 
         // Set the adapter
-        if (view instanceof RecyclerView) {
+        if (recyclerView != null) {
             Context context = view.getContext();
-            RecyclerView recyclerView = (RecyclerView) view;
             if (mColumnCount <= 1) {
                 recyclerView.setLayoutManager(new LinearLayoutManager(context));
             } else {
@@ -60,8 +66,18 @@ public class MyPointFragment extends Fragment {
             }
             adapter = new MyWifiRecyclerViewAdapter(new ArrayList<>(),mListener,getActivity());
             recyclerView.setAdapter(adapter);
+            updateEmptyView(new ArrayList<Wifi>());
         }
         return view;
+    }
+
+    private void updateEmptyView(List<Wifi> points) {
+        if (emptyView == null || recyclerView == null) {
+            return;
+        }
+        boolean empty = points == null || points.isEmpty();
+        emptyView.setVisibility(empty ? View.VISIBLE : View.GONE);
+        recyclerView.setVisibility(empty ? View.GONE : View.VISIBLE);
     }
 
 

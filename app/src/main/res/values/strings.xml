@@ -36,4 +36,8 @@
     <string name="splash_grant_permission">Grant Permission</string>
     <string name="splash_complete">Complete</string>
     <string name="splash_page_indicator">%1$d / %2$d</string>
+    <string name="pointlist_subtitle">Tap the + button to add a Wi-Fi scene and configure behavior.</string>
+    <string name="empty_wifi_title">No Wi-Fi Scene Yet</string>
+    <string name="empty_wifi_desc">Add your first Wi-Fi scene to auto apply brightness, volume and other settings.</string>
+    <string name="wifi_ssid_prefix">SSID: %1$s</string>
 </resources>

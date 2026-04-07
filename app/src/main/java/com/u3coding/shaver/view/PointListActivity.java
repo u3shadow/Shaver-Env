@@ -21,12 +21,14 @@ import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.support.v4.app.ActivityCompat;
+import android.support.v4.app.Fragment;
 import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
@@ -46,7 +48,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
 
     private static final int LIMITNUM = 2;
     private static final int REQUEST_WIFI_PERMISSION = 1001;
-    private LinearLayout container;
+    private FrameLayout container;
     private WifiStateRecevier reciver;
 
     @Override
@@ -67,7 +69,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
         }
         setContentView(R.layout.activity_select_point);
         getSupportActionBar().setTitle(getString(R.string.list));
-        container = findViewById(R.id.frag_container);
+        container = (FrameLayout) findViewById(R.id.frag_container);
         IntentFilter filter = new IntentFilter();
         filter.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
        reciver =  new WifiStateRecevier();

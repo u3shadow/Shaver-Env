@@ -20,7 +20,7 @@
             android:layout_marginBottom="12dp"
             android:gravity="center"
             android:text="name"
-            android:textColor="#1E2A4A"
+        android:textColor="#17493C"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -38,7 +38,7 @@
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
-                android:background="#F3F6FF"
+                android:background="#F2FBF8"
                 android:entries="@array/actions" />
 
             <Button
@@ -67,7 +67,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:text="Switches"
-                android:textColor="#3F51B5"
+                android:textColor="#1A7B5D"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -76,7 +76,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/autolight"
-                android:textColor="#283B6B"
+                android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
             <Spinner
@@ -85,7 +85,7 @@
                 android:layout_height="38dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="10dp"
-                android:background="#F3F6FF"
+                android:background="#F2FBF8"
                 android:entries="@array/state" />
 
             <TextView
@@ -93,7 +93,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/shack_mode"
-                android:textColor="#283B6B"
+                android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
             <Spinner
@@ -102,7 +102,7 @@
                 android:layout_height="38dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="10dp"
-                android:background="#F3F6FF"
+                android:background="#F2FBF8"
                 android:entries="@array/state" />
 
             <TextView
@@ -110,7 +110,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/blueteeth"
-                android:textColor="#283B6B"
+                android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
             <Spinner
@@ -119,7 +119,7 @@
                 android:layout_height="38dp"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="10dp"
-                android:background="#F3F6FF"
+                android:background="#F2FBF8"
                 android:entries="@array/state" />
 
             <TextView
@@ -127,7 +127,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/ring_mode"
-                android:textColor="#283B6B"
+                android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
             <Spinner
@@ -135,7 +135,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="38dp"
                 android:layout_marginTop="6dp"
-                android:background="#F3F6FF"
+                android:background="#F2FBF8"
                 android:entries="@array/state" />
         </LinearLayout>
 
@@ -152,7 +152,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:text="Levels"
-                android:textColor="#3F51B5"
+                android:textColor="#1A7B5D"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -168,14 +168,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/light_level"
-                    android:textColor="#283B6B"
+                    android:textColor="#1F4D42"
                     android:textSize="17sp" />
 
                 <Spinner
                     android:id="@+id/light_level_sp"
                     android:layout_width="140dp"
                     android:layout_height="38dp"
-                    android:background="#F3F6FF"
+                    android:background="#F2FBF8"
                     android:entries="@array/level" />
             </LinearLayout>
 
@@ -192,7 +192,7 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:background="#E4EAFB" />
+                android:background="#DAEFE8" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -206,14 +206,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/sound_level"
-                    android:textColor="#283B6B"
+                    android:textColor="#1F4D42"
                     android:textSize="17sp" />
 
                 <Spinner
                     android:id="@+id/sound_level_sp"
                     android:layout_width="140dp"
                     android:layout_height="38dp"
-                    android:background="#F3F6FF"
+                    android:background="#F2FBF8"
                     android:entries="@array/level" />
             </LinearLayout>
 
@@ -230,7 +230,7 @@
             android:id="@+id/save_cm_bt"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@drawable/bg_button_primary"
+            android:background="@drawable/bg_button_primary_green"
             android:text="@string/save_command"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"

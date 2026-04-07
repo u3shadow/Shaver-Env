@@ -1,11 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v7.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/list"
-    android:background="#f2f1f1"
-    android:name="com.u3coding.shaver.MyPointFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".view.MyPointFragment"
-    tools:listitem="@layout/fragment_mypoint" />
+    tools:context=".view.MyPointFragment">
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:clipToPadding="false"
+        android:paddingTop="2dp"
+        android:paddingBottom="10dp"
+        tools:listitem="@layout/fragment_mypoint" />
+
+    <LinearLayout
+        android:id="@+id/empty_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/empty_wifi_title"
+            android:textColor="#1F4A5A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/empty_wifi_desc"
+            android:textColor="#5B7B88"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+</FrameLayout>

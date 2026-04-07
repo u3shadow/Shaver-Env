@@ -4,26 +4,56 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_pointlist_screen"
     tools:context=".view.PointListActivity">
 
     <LinearLayout
-        android:id="@+id/frag_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@+id/add_bt" />
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingTop="14dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/list"
+            android:textColor="#183A4A"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:text="@string/pointlist_subtitle"
+            android:textColor="#3F6472"
+            android:textSize="14sp" />
+
+        <FrameLayout
+            android:id="@+id/frag_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_list_panel"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp" />
+    </LinearLayout>
 
     <android.support.design.widget.FloatingActionButton
         android:id="@+id/add_bt"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:src="@drawable/add"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="22dp"
+        android:layout_marginBottom="22dp"
         android:onClick="onClick"
         android:scaleType="centerInside"
-        android:layout_marginBottom="24dp"
-        android:layout_marginEnd="28dp"
-        android:translationZ="5dp"
-        android:layout_gravity="bottom|right"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:src="@drawable/add"
+        android:tint="#FFFFFF"
+        app:backgroundTint="#1FA67A"
+        app:elevation="6dp" />
 </FrameLayout>

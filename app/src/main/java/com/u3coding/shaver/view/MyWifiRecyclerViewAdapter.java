@@ -38,7 +38,10 @@ public class MyWifiRecyclerViewAdapter extends RecyclerView.Adapter<MyWifiRecycl
     @Override
     public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.mItem = mValues.get(position);
-        holder.mContentView.setText(context.getString(R.string.name_string)+mValues.get(position).getWifialias()+"("+mValues.get(position).getWifiname()+")");
+        String alias = mValues.get(position).getWifialias();
+        String ssid = cleanSsid(mValues.get(position).getWifiname());
+        holder.mTitleView.setText(alias);
+        holder.mContentView.setText(context.getString(R.string.wifi_ssid_prefix, ssid));
         holder.mView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -60,12 +63,14 @@ public class MyWifiRecyclerViewAdapter extends RecyclerView.Adapter<MyWifiRecycl
 
     public class ViewHolder extends RecyclerView.ViewHolder {
         public final View mView;
+        public final TextView mTitleView;
         public final TextView mContentView;
         public Wifi mItem;
 
         public ViewHolder(View view) {
             super(view);
             mView = view;
+            mTitleView = view.findViewById(R.id.title);
             mContentView =view.findViewById(R.id.content);
         }
 
@@ -73,5 +78,12 @@ public class MyWifiRecyclerViewAdapter extends RecyclerView.Adapter<MyWifiRecycl
         public String toString() {
             return super.toString() + " '" + mContentView.getText() + "'";
         }
+    }
+
+    private String cleanSsid(String ssid) {
+        if (ssid == null) {
+            return "";
+        }
+        return ssid.replace("\"", "");
     }
 }
