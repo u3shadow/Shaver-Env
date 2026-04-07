@@ -19,6 +19,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.u3coding.shaver.R;
@@ -80,9 +81,9 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
 
     private void initCards() {
         cards.clear();
-        cards.add(new SplashCard(R.string.splash_card_wifi_title, R.string.splash_card_wifi_desc));
-        cards.add(new SplashCard(R.string.splash_card_apply_title, R.string.splash_card_apply_desc));
-        cards.add(new SplashCard(R.string.splash_card_permission_title, R.string.splash_card_permission_desc));
+        cards.add(new SplashCard(R.string.splash_card_wifi_title, R.string.splash_card_wifi_desc, R.drawable.ic_splash_wifi));
+        cards.add(new SplashCard(R.string.splash_card_apply_title, R.string.splash_card_apply_desc, R.drawable.ic_splash_apply));
+        cards.add(new SplashCard(R.string.splash_card_permission_title, R.string.splash_card_permission_desc, R.drawable.ic_splash_permission));
     }
 
     private void setupPager() {
@@ -194,10 +195,12 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
     private static class SplashCard {
         private final int titleRes;
         private final int descRes;
+        private final int iconRes;
 
-        private SplashCard(int titleRes, int descRes) {
+        private SplashCard(int titleRes, int descRes, int iconRes) {
             this.titleRes = titleRes;
             this.descRes = descRes;
+            this.iconRes = iconRes;
         }
     }
 
@@ -217,9 +220,11 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
         public Object instantiateItem(ViewGroup container, int position) {
             View view = LayoutInflater.from(SplashActivity.this)
                     .inflate(R.layout.item_splash_card, container, false);
+            ImageView icon = view.findViewById(R.id.splash_card_icon);
             TextView title = view.findViewById(R.id.splash_card_title);
             TextView desc = view.findViewById(R.id.splash_card_desc);
             SplashCard card = cards.get(position);
+            icon.setImageResource(card.iconRes);
             title.setText(card.titleRes);
             desc.setText(card.descRes);
             container.addView(view);
