@@ -26,4 +26,14 @@
     <string name="light_level">Brightness level</string>
     <string name="sound_level">Sound volume</string>
     <string name="not_distrubt_permission">Please allow us change disturb state</string>
+    <string name="splash_card_wifi_title">Identify Wi-Fi Environment</string>
+    <string name="splash_card_wifi_desc">Create scene rules by current Wi-Fi ID (SSID). Each Wi-Fi can have its own brightness, volume and device behavior profile.</string>
+    <string name="splash_card_apply_title">Auto Apply On Connect/Disconnect</string>
+    <string name="splash_card_apply_desc">When Wi-Fi connects or disconnects, Shaver automatically applies the matched settings such as brightness and volume.</string>
+    <string name="splash_card_permission_title">Grant Required Permissions</string>
+    <string name="splash_card_permission_desc">Shaver needs system settings and Do Not Disturb access to apply brightness, volume and mode changes reliably.</string>
+    <string name="splash_next">Next</string>
+    <string name="splash_grant_permission">Grant Permission</string>
+    <string name="splash_complete">Complete</string>
+    <string name="splash_page_indicator">%1$d / %2$d</string>
 </resources>

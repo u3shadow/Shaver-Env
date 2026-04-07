@@ -26,4 +26,14 @@
     <string name="light_level">亮度</string>
     <string name="sound_level">音量</string>
     <string name="not_distrubt_permission">请允许修改勿扰状态</string>
+    <string name="splash_card_wifi_title">识别 Wi-Fi 场景</string>
+    <string name="splash_card_wifi_desc">根据当前 Wi-Fi ID（SSID）建立场景规则，不同 Wi-Fi 可配置不同亮度、音量等设置。</string>
+    <string name="splash_card_apply_title">连接与断开自动应用</string>
+    <string name="splash_card_apply_desc">当 Wi-Fi 连接或断开时，Shaver 会自动匹配并应用对应配置，如亮度、音量等。</string>
+    <string name="splash_card_permission_title">授予必要权限</string>
+    <string name="splash_card_permission_desc">Shaver 需要系统设置与勿扰访问权限，才能稳定生效亮度、音量和模式切换。</string>
+    <string name="splash_next">下一步</string>
+    <string name="splash_grant_permission">设置权限</string>
+    <string name="splash_complete">完成</string>
+    <string name="splash_page_indicator">%1$d / %2$d</string>
 </resources>
