@@ -67,7 +67,7 @@ public class FrontService extends Service {
         }
         Notification notification = builder
                 .setContentIntent(pendingIntent)
-                .setSmallIcon(R.drawable.logo)
+                .setSmallIcon(R.drawable.ic_stat_wifi_scene)
                 .setContentTitle(getString(R.string.app_name))
                 .setContentText(getCurrentStatusText())
                 .setTicker(getCurrentStatusText())

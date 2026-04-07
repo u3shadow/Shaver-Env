@@ -48,4 +48,9 @@
     <string name="front_service_unknown_alias">未命名场景</string>
     <string name="front_service_unknown_wifi">未知 Wi-Fi</string>
     <string name="front_service_status_format">当前配置：%1$s（%2$s）· %3$s</string>
+    <string name="option_open">开启</string>
+    <string name="option_close">关闭</string>
+    <string name="option_keep">保持</string>
+    <string name="option_config">配置</string>
+    <string name="config_switch_hint">提示：再次点击已选按钮可恢复为“保持不变”。</string>
 </resources>

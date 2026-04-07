@@ -20,7 +20,7 @@
             android:layout_marginBottom="12dp"
             android:gravity="center"
             android:text="name"
-        android:textColor="#17493C"
+            android:textColor="#17493C"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -65,11 +65,19 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
                 android:text="Switches"
                 android:textColor="#1A7B5D"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="10dp"
+                android:text="@string/config_switch_hint"
+                android:textColor="#5A7A70"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/auto_light_tv"
@@ -79,14 +87,35 @@
                 android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
-            <Spinner
-                android:id="@+id/auto_light_sp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="10dp"
-                android:background="#F2FBF8"
-                android:entries="@array/state" />
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/auto_light_close_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_close"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+
+                <Button
+                    android:id="@+id/auto_light_open_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_open"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/shake_tv"
@@ -96,14 +125,35 @@
                 android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
-            <Spinner
-                android:id="@+id/shake_sp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="10dp"
-                android:background="#F2FBF8"
-                android:entries="@array/state" />
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/shake_close_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_close"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+
+                <Button
+                    android:id="@+id/shake_open_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_open"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/blueteeth_tv"
@@ -113,14 +163,35 @@
                 android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
-            <Spinner
-                android:id="@+id/blueteeth_sp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="10dp"
-                android:background="#F2FBF8"
-                android:entries="@array/state" />
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/blueteeth_close_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_close"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+
+                <Button
+                    android:id="@+id/blueteeth_open_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_open"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/sound_tv"
@@ -130,13 +201,34 @@
                 android:textColor="#1F4D42"
                 android:textSize="17sp" />
 
-            <Spinner
-                android:id="@+id/sound_sp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:background="#F2FBF8"
-                android:entries="@array/state" />
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/sound_close_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_close"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+
+                <Button
+                    android:id="@+id/sound_open_bt"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_open"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -171,12 +263,24 @@
                     android:textColor="#1F4D42"
                     android:textSize="17sp" />
 
-                <Spinner
-                    android:id="@+id/light_level_sp"
-                    android:layout_width="140dp"
-                    android:layout_height="38dp"
-                    android:background="#F2FBF8"
-                    android:entries="@array/level" />
+                <Button
+                    android:id="@+id/light_level_keep_bt"
+                    android:layout_width="88dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_keep"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+
+                <Button
+                    android:id="@+id/light_level_config_bt"
+                    android:layout_width="88dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_config"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
             </LinearLayout>
 
             <SeekBar
@@ -209,12 +313,24 @@
                     android:textColor="#1F4D42"
                     android:textSize="17sp" />
 
-                <Spinner
-                    android:id="@+id/sound_level_sp"
-                    android:layout_width="140dp"
-                    android:layout_height="38dp"
-                    android:background="#F2FBF8"
-                    android:entries="@array/level" />
+                <Button
+                    android:id="@+id/sound_level_keep_bt"
+                    android:layout_width="88dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_keep"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
+
+                <Button
+                    android:id="@+id/sound_level_config_bt"
+                    android:layout_width="88dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_option_button_inactive"
+                    android:text="@string/option_config"
+                    android:textAllCaps="false"
+                    android:textColor="#1F4D42" />
             </LinearLayout>
 
             <SeekBar

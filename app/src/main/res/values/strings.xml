@@ -48,4 +48,9 @@
     <string name="front_service_unknown_alias">Unnamed scene</string>
     <string name="front_service_unknown_wifi">Unknown Wi-Fi</string>
     <string name="front_service_status_format">Current profile: %1$s (%2$s) · %3$s</string>
+    <string name="option_open">Open</string>
+    <string name="option_close">Close</string>
+    <string name="option_keep">Keep</string>
+    <string name="option_config">Config</string>
+    <string name="config_switch_hint">Tip: tap selected button again to switch back to keep unchanged.</string>
 </resources>
