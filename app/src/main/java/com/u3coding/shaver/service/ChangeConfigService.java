@@ -44,6 +44,7 @@ public class ChangeConfigService extends IntentService {
         PointCommand command = repository.find(wifiname,status,wifialias);
         if (command != null) {
             change(command);
+            FrontService.updateStatus(getApplicationContext(), wifialias, wifiname, status);
             getSharedPreferences("wifi",0).edit().putString("RECENT_WIFI",wifiname).apply();
         }
     }

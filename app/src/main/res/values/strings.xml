@@ -40,4 +40,12 @@
     <string name="empty_wifi_title">No Wi-Fi Scene Yet</string>
     <string name="empty_wifi_desc">Add your first Wi-Fi scene to auto apply brightness, volume and other settings.</string>
     <string name="wifi_ssid_prefix">SSID: %1$s</string>
+    <string name="front_service_notification">Running in background to monitor Wi-Fi scenes</string>
+    <string name="front_service_channel_name">Shaver Background Service</string>
+    <string name="front_service_channel_desc">Keeps Wi-Fi automation alive in background</string>
+    <string name="front_service_action_enter">Enter profile</string>
+    <string name="front_service_action_leave">Leave profile</string>
+    <string name="front_service_unknown_alias">Unnamed scene</string>
+    <string name="front_service_unknown_wifi">Unknown Wi-Fi</string>
+    <string name="front_service_status_format">Current profile: %1$s (%2$s) · %3$s</string>
 </resources>

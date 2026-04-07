@@ -40,4 +40,12 @@
     <string name="empty_wifi_title">还没有 Wi-Fi 场景</string>
     <string name="empty_wifi_desc">添加第一个 Wi-Fi 场景后，即可在连接或断开时自动应用设置。</string>
     <string name="wifi_ssid_prefix">SSID: %1$s</string>
+    <string name="front_service_notification">后台运行中，持续监听 Wi-Fi 场景</string>
+    <string name="front_service_channel_name">Shaver 后台服务</string>
+    <string name="front_service_channel_desc">用于保持 Wi-Fi 自动化在后台持续生效</string>
+    <string name="front_service_action_enter">进入方案</string>
+    <string name="front_service_action_leave">离开方案</string>
+    <string name="front_service_unknown_alias">未命名场景</string>
+    <string name="front_service_unknown_wifi">未知 Wi-Fi</string>
+    <string name="front_service_status_format">当前配置：%1$s（%2$s）· %3$s</string>
 </resources>
