@@ -103,6 +103,7 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
                 final int action =  ((Spinner)findViewById(R.id.action_sp)).getSelectedItemPosition();
                 executor.execute(setCommandTask(pos, action));
                 Toast.makeText(this, R.string.save_success,Toast.LENGTH_LONG).show();
+                finish();
                 break;
             case R.id.delete:
                 WifiRepository.getInstance(getApplication()).delete(wifi.getWifiname());

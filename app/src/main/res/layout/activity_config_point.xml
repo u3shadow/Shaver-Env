@@ -1,203 +1,240 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    android:layout_height="match_parent"
-    android:layout_width="match_parent"
-    xmlns:android="http://schemas.android.com/apk/res/android">
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".view.ConfigWifiActivity"
-    >
-<LinearLayout
-    android:orientation="vertical"
-    android:layout_margin="5dp"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-    <TextView
-        android:id="@+id/name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:textSize="30sp"
-        android:text="name"
-        tools:ignore="MissingConstraints" />
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-<Spinner
-    android:id="@+id/action_sp"
-    android:entries="@array/actions"
-    android:layout_centerHorizontal="true"
-    android:layout_width="150dp"
-    android:layout_height="50dp"></Spinner>
-<Button
-    android:id="@+id/delete"
-    android:text="@string/delete"
-    android:textColor="#fff"
-    android:background="@color/red"
-    android:layout_alignParentRight="true"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content" />
-</RelativeLayout>
-</LinearLayout>
- <LinearLayout
-     android:layout_width="wrap_content"
-     android:orientation="vertical"
-     android:layout_margin="5dp"
-     android:layout_height="wrap_content">
+    android:background="@drawable/bg_config_screen"
+    android:fillViewport="true"
+    tools:context=".view.ConfigWifiActivity">
 
-    <TextView
-        android:id="@+id/auto_light_tv"
-        android:textSize="22sp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/autolight"
-        tools:ignore="MissingConstraints" />
-
-    <Spinner
-        android:id="@+id/auto_light_sp"
-        android:layout_width="116dp"
-        android:layout_height="30dp"
-        android:entries="@array/state"
-        tools:ignore="MissingConstraints" />
-
- </LinearLayout>
     <LinearLayout
-        android:orientation="vertical"
-        android:layout_margin="5dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-          <TextView
-        android:id="@+id/shake_tv"
-        android:layout_width="wrap_content"
-              android:textSize="22sp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/shack_mode"
-        tools:ignore="MissingConstraints" />
-         <Spinner
-        android:id="@+id/shake_sp"
-        android:layout_width="106dp"
-        android:layout_height="28dp"
-        android:entries="@array/state"
-        tools:ignore="MissingConstraints" />
-    </LinearLayout>
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:text="name"
+            android:textColor="#1E2A4A"
+            android:textSize="28sp"
+            android:textStyle="bold" />
 
         <LinearLayout
-        android:orientation="vertical"
-            android:layout_margin="5dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_config_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
 
-    <TextView
-        android:id="@+id/blueteeth_tv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="22sp"
-        android:text="@string/blueteeth"
-        tools:ignore="MissingConstraints" />
-               <Spinner
-        android:id="@+id/blueteeth_sp"
-        android:layout_width="114dp"
-        android:layout_height="30dp"
-        android:entries="@array/state"
-        tools:ignore="MissingConstraints" />
+            <Spinner
+                android:id="@+id/action_sp"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:background="#F3F6FF"
+                android:entries="@array/actions" />
+
+            <Button
+                android:id="@+id/delete"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_button_danger"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="@string/delete"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
         </LinearLayout>
+
         <LinearLayout
-        android:orientation="vertical"
-            android:layout_margin="5dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-                <TextView
-        android:id="@+id/sound_tv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-                    android:textSize="22sp"
-        android:text="@string/ring_mode"
-        tools:ignore="MissingConstraints" />
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_config_card"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-    <Spinner
-        android:id="@+id/sound_sp"
-        android:layout_width="106dp"
-        android:layout_height="27dp"
-        android:entries="@array/state"
-        tools:ignore="MissingConstraints" />
-
-
-        </LinearLayout>
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_margin="5dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
             <TextView
-        android:id="@+id/light_level_tv"
-                android:textSize="22sp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/light_level"
-/>
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="Switches"
+                android:textColor="#3F51B5"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-    <Spinner
-        android:id="@+id/light_level_sp"
-        android:layout_width="118dp"
-        android:layout_height="27dp"
-        android:entries="@array/level"
-/>
-        <SeekBar
-            android:id="@+id/light_level_sb"
-            android:min="1"
-            android:max="100"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-    </LinearLayout>
+            <TextView
+                android:id="@+id/auto_light_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/autolight"
+                android:textColor="#283B6B"
+                android:textSize="17sp" />
+
+            <Spinner
+                android:id="@+id/auto_light_sp"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp"
+                android:background="#F3F6FF"
+                android:entries="@array/state" />
+
+            <TextView
+                android:id="@+id/shake_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shack_mode"
+                android:textColor="#283B6B"
+                android:textSize="17sp" />
+
+            <Spinner
+                android:id="@+id/shake_sp"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp"
+                android:background="#F3F6FF"
+                android:entries="@array/state" />
+
+            <TextView
+                android:id="@+id/blueteeth_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/blueteeth"
+                android:textColor="#283B6B"
+                android:textSize="17sp" />
+
+            <Spinner
+                android:id="@+id/blueteeth_sp"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp"
+                android:background="#F3F6FF"
+                android:entries="@array/state" />
+
+            <TextView
+                android:id="@+id/sound_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ring_mode"
+                android:textColor="#283B6B"
+                android:textSize="17sp" />
+
+            <Spinner
+                android:id="@+id/sound_sp"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="6dp"
+                android:background="#F3F6FF"
+                android:entries="@array/state" />
+        </LinearLayout>
+
         <LinearLayout
-        android:orientation="vertical"
-            android:layout_margin="5dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-    <TextView
-        android:id="@+id/sound_level_tv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="22sp"
-        android:text="@string/sound_level"
-/>
-
-
-    <Spinner
-        android:id="@+id/sound_level_sp"
-        android:layout_width="108dp"
-        android:layout_height="28dp"
-        android:entries="@array/level"
-/>
-            <SeekBar
-            android:id="@+id/sound_level_sb"
-                            android:min="1"
-            android:max="100"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-    </LinearLayout>
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_config_card"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="Levels"
+                android:textColor="#3F51B5"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/light_level_tv"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/light_level"
+                    android:textColor="#283B6B"
+                    android:textSize="17sp" />
+
+                <Spinner
+                    android:id="@+id/light_level_sp"
+                    android:layout_width="140dp"
+                    android:layout_height="38dp"
+                    android:background="#F3F6FF"
+                    android:entries="@array/level" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/light_level_sb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:min="1" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="#E4EAFB" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/sound_level_tv"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/sound_level"
+                    android:textColor="#283B6B"
+                    android:textSize="17sp" />
+
+                <Spinner
+                    android:id="@+id/sound_level_sp"
+                    android:layout_width="140dp"
+                    android:layout_height="38dp"
+                    android:background="#F3F6FF"
+                    android:entries="@array/level" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/sound_level_sb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:min="1" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/save_cm_bt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:background="@color/colorAccent"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_button_primary"
             android:text="@string/save_command"
-            android:textColor="#fff"
-            app:layout_constraintStart_toEndOf="@+id/sound_level_tv" />
-
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
     </LinearLayout>
-</LinearLayout>
 </ScrollView>

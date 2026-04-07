@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.FragmentManager;
 import android.app.NotificationManager;
+import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -19,6 +20,8 @@ import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
 import android.os.Build;
+import android.support.v4.app.ActivityCompat;
+import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -34,6 +37,7 @@ import com.u3coding.shaver.db.point.PointRepository;
 import com.u3coding.shaver.db.wifi.Wifi;
 import com.u3coding.shaver.db.wifi.WifiRepository;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
@@ -41,6 +45,7 @@ import java.util.List;
 public class PointListActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
 
     private static final int LIMITNUM = 2;
+    private static final int REQUEST_WIFI_PERMISSION = 1001;
     private LinearLayout container;
     private WifiStateRecevier reciver;
 
@@ -104,7 +109,7 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
     public void onClick(View v) {
         switch (v.getId()){
             case R.id.add_bt:
-                AddWifi();
+                addWifiWithPermission();
                // judgeLimit();
                 break;
                 default:break;
@@ -154,6 +159,54 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
             return;
         }
         showSaveDialog(ssid);
+    }
+
+    private void addWifiWithPermission() {
+        if (hasWifiReadPermission()) {
+            AddWifi();
+            return;
+        }
+        requestWifiReadPermission();
+    }
+
+    private boolean hasWifiReadPermission() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            return ContextCompat.checkSelfPermission(this, "android.permission.NEARBY_WIFI_DEVICES")
+                    == PackageManager.PERMISSION_GRANTED;
+        }
+        return true;
+    }
+
+    private void requestWifiReadPermission() {
+        List<String> permissions = new ArrayList<>();
+        permissions.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        if (Build.VERSION.SDK_INT >= 33) {
+            permissions.add("android.permission.NEARBY_WIFI_DEVICES");
+        }
+        ActivityCompat.requestPermissions(
+                this,
+                permissions.toArray(new String[0]),
+                REQUEST_WIFI_PERMISSION
+        );
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQUEST_WIFI_PERMISSION) {
+            return;
+        }
+        for (int grantResult : grantResults) {
+            if (grantResult != PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(this, "Please grant location permission to identify current Wi-Fi", Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+        AddWifi();
     }
 
     @Override
