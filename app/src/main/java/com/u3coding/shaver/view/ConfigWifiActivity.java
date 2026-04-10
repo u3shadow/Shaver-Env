@@ -2,7 +2,6 @@ package com.u3coding.shaver.view;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.widget.AdapterView;
@@ -17,6 +16,7 @@ import com.u3coding.shaver.db.command.CommandRepository;
 import com.u3coding.shaver.db.command.PointCommand;
 import com.u3coding.shaver.db.wifi.Wifi;
 import com.u3coding.shaver.db.wifi.WifiRepository;
+import com.u3coding.shaver.service.ManualApplyCoordinator;
 
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -130,9 +130,20 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         switch (v.getId()){
             case R.id.save_cm_bt:
                 final int action =  ((Spinner)findViewById(R.id.action_sp)).getSelectedItemPosition();
-                executor.execute(setCommandTask(action));
-                Toast.makeText(this, R.string.save_success,Toast.LENGTH_LONG).show();
-                finish();
+                executor.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        persistCommand(action);
+                        ManualApplyCoordinator.triggerAsync(getApplicationContext());
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(ConfigWifiActivity.this, R.string.save_success, Toast.LENGTH_LONG).show();
+                                finish();
+                            }
+                        });
+                    }
+                });
                 break;
             case R.id.delete:
                 WifiRepository.getInstance(getApplication()).delete(wifi.getWifiname());
@@ -191,37 +202,31 @@ public class ConfigWifiActivity extends AppCompatActivity implements View.OnClic
         }
     }
 
-    @NonNull
-    private Runnable setCommandTask(int action) {
-        return new Runnable() {
-            @Override
-            public void run() {
-                boolean hasCommand = true;
-                PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),action,wifi.getWifialias());
-                if (command == null) {
-                    command = new PointCommand();
-                    hasCommand = false;
-                }
-                command.setAutolight(autoLightState);
-                command.setSound(soundState);
-                command.setShake(shakeState);
-                command.setGps(0);
-                command.setBt(btState);
-                command.setWifissid(wifi.getWifiname());
-                command.setWifialias(wifi.getWifialias());
-                command.setAction(action);
-                command.setSound(soundState);
-                command.setLightlevelsp(lightLevelMode);
-                command.setSoundlevelsp(soundLevelMode);
-                command.setSoundlevel(soundlevelSb.getProgress());
-                command.setLightlevel(lightlevelSb.getProgress());
-                if (!hasCommand) {
-                    CommandRepository.getInstance(getApplication()).insert(command);
-                }else{
-                    CommandRepository.getInstance(getApplication()).update(command);
-                }
-            }
-        };
+    private void persistCommand(int action) {
+        boolean hasCommand = true;
+        PointCommand command = CommandRepository.getInstance(getApplication()).find(wifi.getWifiname(),action,wifi.getWifialias());
+        if (command == null) {
+            command = new PointCommand();
+            hasCommand = false;
+        }
+        command.setAutolight(autoLightState);
+        command.setSound(soundState);
+        command.setShake(shakeState);
+        command.setGps(0);
+        command.setBt(btState);
+        command.setWifissid(wifi.getWifiname());
+        command.setWifialias(wifi.getWifialias());
+        command.setAction(action);
+        command.setSound(soundState);
+        command.setLightlevelsp(lightLevelMode);
+        command.setSoundlevelsp(soundLevelMode);
+        command.setSoundlevel(soundlevelSb.getProgress());
+        command.setLightlevel(lightlevelSb.getProgress());
+        if (!hasCommand) {
+            CommandRepository.getInstance(getApplication()).insert(command);
+        }else{
+            CommandRepository.getInstance(getApplication()).update(command);
+        }
     }
 
     private int toggleTriState(int current, int target) {

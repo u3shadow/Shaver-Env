@@ -53,4 +53,16 @@
     <string name="option_keep">保持</string>
     <string name="option_config">配置</string>
     <string name="config_switch_hint">提示：再次点击已选按钮可恢复为“保持不变”。</string>
+    <string name="keep_alive_title">后台保活检查</string>
+    <string name="keep_alive_desc">在 OPPO / ColorOS 设备上，请完成以下项目，确保 Wi-Fi 自动化在后台稳定运行。</string>
+    <string name="keep_alive_item_write_settings">系统设置修改权限</string>
+    <string name="keep_alive_item_dnd">勿扰访问权限</string>
+    <string name="keep_alive_item_battery">电池优化白名单</string>
+    <string name="keep_alive_item_auto_start">自启动 / 后台白名单</string>
+    <string name="keep_alive_item_notification">通知权限</string>
+    <string name="keep_alive_open_settings">打开设置</string>
+    <string name="keep_alive_done">我已完成配置</string>
+    <string name="keep_alive_status_ok">状态：已开启</string>
+    <string name="keep_alive_status_missing">状态：未开启</string>
+    <string name="keep_alive_manual_check">状态：无法自动检测，请手动打开设置确认。</string>
 </resources>

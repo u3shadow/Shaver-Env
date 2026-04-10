@@ -1,6 +1,5 @@
 package com.u3coding.shaver.view;
 
-import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -114,16 +113,7 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
     }
 
     private boolean hasRequiredPermissions() {
-        boolean canWriteSystem = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.System.canWrite(this);
-        if (!canWriteSystem) {
-            return false;
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            NotificationManager notificationManager =
-                    (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            return notificationManager != null && notificationManager.isNotificationPolicyAccessGranted();
-        }
-        return true;
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.System.canWrite(this);
     }
 
     private void openNextPermissionPage() {
@@ -134,14 +124,11 @@ public class SplashActivity extends AppCompatActivity implements View.OnClickLis
             startActivity(intent);
             return;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            NotificationManager notificationManager =
-                    (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            if (notificationManager != null && !notificationManager.isNotificationPolicyAccessGranted()) {
-                Intent intent = new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS);
-                startActivity(intent);
-            }
-        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     private boolean isLastPage() {

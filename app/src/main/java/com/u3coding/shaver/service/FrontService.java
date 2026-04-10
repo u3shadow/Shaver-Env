@@ -8,22 +8,43 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.NetworkInfo;
+import android.net.NetworkRequest;
+import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.support.annotation.Nullable;
 
 import com.u3coding.shaver.R;
 import com.u3coding.shaver.view.PointListActivity;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class FrontService extends Service {
     private static final int NOTIFY_ID = 1;
     private static final String CHANNEL_ID = "shaver_foreground_service";
+    private static final long WIFI_POLL_INTERVAL_MS = 20000L;
     public static final String EXTRA_WIFI_ALIAS = "extra_wifi_alias";
     public static final String EXTRA_WIFI_NAME = "extra_wifi_name";
     public static final String EXTRA_WIFI_STATE = "extra_wifi_state";
     private static final int STATUS_CONNECT = 0;
     private static final int STATUS_DISCONNECT = 1;
     private String latestStatusText;
+    private ConnectivityManager connectivityManager;
+    private ConnectivityManager.NetworkCallback networkCallback;
+    private boolean networkCallbackRegistered = false;
+    private final Handler monitorHandler = new Handler(Looper.getMainLooper());
+    private boolean monitorStarted = false;
+    private boolean hasSnapshot = false;
+    private boolean lastWifiConnected = false;
+    private String lastWifiSsid = "";
+    private final ExecutorService applyExecutor = Executors.newSingleThreadExecutor();
 
     public FrontService() {
     }
@@ -51,6 +72,7 @@ public class FrontService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        ensureWifiMonitorStarted();
         createNotificationChannelIfNeeded();
         updateStatusTextFromIntent(intent);
         Intent notiIntent = new Intent(this, PointListActivity.class);
@@ -76,6 +98,12 @@ public class FrontService extends Service {
                 .build();
         startForeground(NOTIFY_ID, notification);
         return START_STICKY;
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        ensureWifiMonitorStarted();
     }
 
     private void updateStatusTextFromIntent(Intent intent) {
@@ -120,8 +148,137 @@ public class FrontService extends Service {
 
     @Override
     public void onDestroy() {
+        stopWifiMonitor();
+        applyExecutor.shutdownNow();
         super.onDestroy();
         scheduleRestart();
+    }
+
+    private void ensureWifiMonitorStarted() {
+        if (monitorStarted) {
+            return;
+        }
+        connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        registerNetworkCallbackIfPossible();
+        startPollingFallback();
+        monitorStarted = true;
+        evaluateAndDispatchWifiState();
+    }
+
+    private void registerNetworkCallbackIfPossible() {
+        if (connectivityManager == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
+            return;
+        }
+        networkCallback = new ConnectivityManager.NetworkCallback() {
+            @Override
+            public void onAvailable(Network network) {
+                evaluateAndDispatchWifiState();
+            }
+
+            @Override
+            public void onLost(Network network) {
+                evaluateAndDispatchWifiState();
+            }
+
+            @Override
+            public void onCapabilitiesChanged(Network network, NetworkCapabilities networkCapabilities) {
+                evaluateAndDispatchWifiState();
+            }
+        };
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                connectivityManager.registerDefaultNetworkCallback(networkCallback);
+            } else {
+                NetworkRequest request = new NetworkRequest.Builder()
+                        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                        .build();
+                connectivityManager.registerNetworkCallback(request, networkCallback);
+            }
+            networkCallbackRegistered = true;
+        } catch (Exception ignored) {
+            networkCallbackRegistered = false;
+            networkCallback = null;
+        }
+    }
+
+    private void startPollingFallback() {
+        monitorHandler.removeCallbacks(wifiPollTask);
+        monitorHandler.postDelayed(wifiPollTask, WIFI_POLL_INTERVAL_MS);
+    }
+
+    private void stopWifiMonitor() {
+        monitorHandler.removeCallbacks(wifiPollTask);
+        if (networkCallbackRegistered && connectivityManager != null && networkCallback != null) {
+            try {
+                connectivityManager.unregisterNetworkCallback(networkCallback);
+            } catch (Exception ignored) {
+            }
+        }
+        networkCallbackRegistered = false;
+        networkCallback = null;
+        monitorStarted = false;
+    }
+
+    private final Runnable wifiPollTask = new Runnable() {
+        @Override
+        public void run() {
+            evaluateAndDispatchWifiState();
+            monitorHandler.postDelayed(this, WIFI_POLL_INTERVAL_MS);
+        }
+    };
+
+    private void evaluateAndDispatchWifiState() {
+        boolean connected = isWifiConnected();
+        String ssid = connected ? getCurrentWifiSsid() : "";
+        if (!hasSnapshot) {
+            hasSnapshot = true;
+            lastWifiConnected = connected;
+            lastWifiSsid = ssid;
+            dispatchWifiState(connected, ssid);
+            return;
+        }
+        if (connected == lastWifiConnected && (!connected || ssid.equals(lastWifiSsid))) {
+            return;
+        }
+        lastWifiConnected = connected;
+        lastWifiSsid = ssid;
+        dispatchWifiState(connected, ssid);
+    }
+
+    private void dispatchWifiState(boolean connected, String ssid) {
+        final int status = connected ? STATUS_CONNECT : STATUS_DISCONNECT;
+        final String wifiName = ssid;
+        applyExecutor.execute(new Runnable() {
+            @Override
+            public void run() {
+                ConfigChangeRunner.apply(FrontService.this, status, wifiName);
+            }
+        });
+    }
+
+    private boolean isWifiConnected() {
+        if (connectivityManager == null) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Network activeNetwork = connectivityManager.getActiveNetwork();
+            if (activeNetwork == null) {
+                return false;
+            }
+            NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(activeNetwork);
+            return capabilities != null && capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
+        }
+        NetworkInfo wifiInfo = connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI);
+        return wifiInfo != null && wifiInfo.isConnected();
+    }
+
+    private String getCurrentWifiSsid() {
+        WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        if (wifiManager == null || wifiManager.getConnectionInfo() == null) {
+            return "";
+        }
+        String ssid = wifiManager.getConnectionInfo().getSSID();
+        return cleanupWifiName(safe(ssid));
     }
 
     private void scheduleRestart() {
@@ -135,7 +292,11 @@ public class FrontService extends Service {
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
         if (alarmManager != null) {
             long triggerAt = System.currentTimeMillis() + 3000;
-            alarmManager.set(AlarmManager.RTC_WAKEUP, triggerAt, restartServicePendingIntent);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, restartServicePendingIntent);
+            } else {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerAt, restartServicePendingIntent);
+            }
         }
     }
 

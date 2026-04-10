@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_stat_wifi_scene"
+        android:shortcutId="manual_apply_now"
+        android:shortcutLongLabel="@string/manual_shortcut_long"
+        android:shortcutShortLabel="@string/manual_shortcut_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.u3coding.shaver.view.ManualApplyProxyActivity"
+            android:targetPackage="com.u3coding.shaver" />
+    </shortcut>
+</shortcuts>

@@ -3,13 +3,13 @@ package com.u3coding.shaver.view;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.FragmentManager;
-import android.app.NotificationManager;
 import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.BroadcastReceiver;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
@@ -33,11 +33,11 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.u3coding.shaver.R;
-import com.u3coding.shaver.WifiStateRecevier;
 import com.u3coding.shaver.db.point.MyPoint;
 import com.u3coding.shaver.db.point.PointRepository;
 import com.u3coding.shaver.db.wifi.Wifi;
 import com.u3coding.shaver.db.wifi.WifiRepository;
+import com.u3coding.shaver.service.ManualApplyCoordinator;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -46,45 +46,71 @@ import java.util.List;
 
 public class PointListActivity extends AppCompatActivity implements MyPointFragment.OnListFragmentInteractionListener,View.OnClickListener{
 
-    private static final int LIMITNUM = 2;
+    private static final int LIMITNUM = 200;
     private static final int REQUEST_WIFI_PERMISSION = 1001;
     private FrameLayout container;
-    private WifiStateRecevier reciver;
+    private BroadcastReceiver wifiChangeReceiver;
+    private boolean wifiReceiverRegistered = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-         NotificationManager notificationManager =
-                (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
-                && !notificationManager.isNotificationPolicyAccessGranted()) {
-
-            Intent intent = new Intent(
-                    android.provider.Settings
-                            .ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS);
-
-            startActivity(intent);
-            Toast.makeText(this,R.string.not_distrubt_permission,Toast.LENGTH_LONG).show();
-        }
         setContentView(R.layout.activity_select_point);
         getSupportActionBar().setTitle(getString(R.string.list));
         container = (FrameLayout) findViewById(R.id.frag_container);
-        IntentFilter filter = new IntentFilter();
-        filter.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
-       reciver =  new WifiStateRecevier();
-        registerReceiver(reciver,filter);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        ManualApplyCoordinator.triggerAsync(getApplicationContext());
         getSupportFragmentManager().beginTransaction().replace(R.id.frag_container,new MyPointFragment()).commit();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        registerWifiChangeReceiverIfNeeded();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        unregisterWifiChangeReceiverIfNeeded();
     }
 
     @Override
     public void onListFragmentInteraction(MyPoint item) {
 
+    }
+
+    private void registerWifiChangeReceiverIfNeeded() {
+        if (wifiReceiverRegistered) {
+            return;
+        }
+        wifiChangeReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                ManualApplyCoordinator.triggerAsync(getApplicationContext());
+            }
+        };
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
+        filter.addAction(WifiManager.WIFI_STATE_CHANGED_ACTION);
+        registerReceiver(wifiChangeReceiver, filter);
+        wifiReceiverRegistered = true;
+    }
+
+    private void unregisterWifiChangeReceiverIfNeeded() {
+        if (!wifiReceiverRegistered || wifiChangeReceiver == null) {
+            return;
+        }
+        try {
+            unregisterReceiver(wifiChangeReceiver);
+        } catch (Exception ignore) {
+        }
+        wifiReceiverRegistered = false;
+        wifiChangeReceiver = null;
     }
     public void launchAppDetail(String appPkg, String marketPkg) {
         final String appPackageName = getString(R.string.vippackage);
@@ -209,12 +235,6 @@ public class PointListActivity extends AppCompatActivity implements MyPointFragm
             }
         }
         AddWifi();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        unregisterReceiver(reciver);
     }
 
     private void showSaveDialog(String ssid) {
