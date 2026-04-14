@@ -10,8 +10,7 @@ import android.support.v4.app.NotificationCompat;
 import android.support.v4.app.NotificationManagerCompat;
 
 import com.u3coding.shaver.R;
-import com.u3coding.shaver.receiver.ManualApplyReceiver;
-import com.u3coding.shaver.view.PointListActivity;
+import com.u3coding.shaver.view.ManualApplyProxyActivity;
 
 public final class ManualApplyNotification {
     private static final String CHANNEL_ID = "shaver_manual_apply";
@@ -24,16 +23,17 @@ public final class ManualApplyNotification {
         Context appContext = context.getApplicationContext();
         createChannelIfNeeded(appContext);
 
-        Intent actionIntent = new Intent(appContext, ManualApplyReceiver.class);
-        actionIntent.setAction(ManualApplyCoordinator.ACTION_MANUAL_APPLY);
-        PendingIntent actionPendingIntent = PendingIntent.getBroadcast(
+        Intent actionIntent = new Intent(appContext, ManualApplyProxyActivity.class);
+        actionIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent actionPendingIntent = PendingIntent.getActivity(
                 appContext,
                 100,
                 actionIntent,
                 pendingFlags()
         );
 
-        Intent openIntent = new Intent(appContext, PointListActivity.class);
+        Intent openIntent = new Intent(appContext, ManualApplyProxyActivity.class);
+        openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent openPendingIntent = PendingIntent.getActivity(
                 appContext,
                 101,
@@ -60,22 +60,14 @@ public final class ManualApplyNotification {
     }
 
     private static String buildStatusText(Context context, ConfigChangeRunner.ApplyResult result) {
-        String alias = safe(result.wifiAlias);
-        if (alias.isEmpty()) {
-            alias = context.getString(R.string.front_service_unknown_alias);
+        if (result.applied) {
+            String summary = safe(result.changeSummary);
+            if (summary.isEmpty()) {
+                summary = context.getString(R.string.change_item_none);
+            }
+            return context.getString(R.string.manual_apply_success_summary, summary);
         }
-        String wifiName = safe(result.wifiName);
-        if (wifiName.isEmpty()) {
-            wifiName = context.getString(R.string.front_service_unknown_wifi);
-        }
-        String actionText = result.status == ConfigChangeRunner.CONNECT
-                ? context.getString(R.string.front_service_action_enter)
-                : context.getString(R.string.front_service_action_leave);
-        String statusText = context.getString(R.string.front_service_status_format, alias, wifiName, actionText);
-        if (!result.applied) {
-            return statusText + " - " + context.getString(R.string.manual_apply_no_match);
-        }
-        return statusText;
+        return context.getString(R.string.manual_apply_no_match);
     }
 
     private static String safe(String value) {

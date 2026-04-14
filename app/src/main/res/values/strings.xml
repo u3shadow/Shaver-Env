@@ -67,9 +67,19 @@
     <string name="keep_alive_manual_check">Status: Cannot be auto-detected. Please open settings and verify manually.</string>
     <string name="manual_apply_action">Run</string>
     <string name="manual_apply_no_match">No matching config</string>
+    <string name="manual_apply_success_summary">Applied: %1$s</string>
+    <string name="change_item_auto_brightness">AutoLight</string>
+    <string name="change_item_brightness">Brightness</string>
+    <string name="change_item_sound_mode">SoundMode</string>
+    <string name="change_item_volume">Volume</string>
+    <string name="change_item_bluetooth">Bluetooth</string>
+    <string name="change_item_vibration">Vibration</string>
+    <string name="change_item_none">No change</string>
+    <string name="change_item_more">+%1$d</string>
     <string name="manual_apply_channel_name">Shaver Quick Apply</string>
     <string name="manual_apply_channel_desc">Manual one-tap Wi-Fi check and scene apply</string>
     <string name="manual_shortcut_short">Run</string>
     <string name="manual_shortcut_long">Run scene apply</string>
     <string name="manual_apply_widget_title">Wi-Fi Scene Switch</string>
+    <string name="manual_apply_in_progress">Applying...</string>
 </resources>
